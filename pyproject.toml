@@ -1,0 +1,15 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hybrid-bp-nsg-channel-aligned"
+version = "15.4.0"
+description = "Standalone v15 opening-region residual AI/Tanner-GRAND decoder for 5G-style LDPC"
+requires-python = ">=3.10"
+authors = [{name="Hybrid GRAND v15"}]
+dependencies = []
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["hybrid_bp_nsg*"]

@@ -1,0 +1,85 @@
+
+--- module list ---
+
+Currently Loaded Modules:
+  1) CCconfig            4) gcc/12.3    (t)   7) libfabric/1.18.0  10) openmpi/4.1.5   (m)     13) StdEnv/2023 (S)
+  2) gentoo/2023   (S)   5) hwloc/2.9.1       8) pmix/4.2.4        11) flexiblas/3.3.1         14) mii/1.1.2
+  3) gcccore/.12.3 (H)   6) ucx/1.14.1        9) ucc/1.2.0         12) imkl/2023.2.0   (math)
+
+  Where:
+   H:     Hidden Module
+   S:     Module is Sticky, requires --force to unload or purge
+   m:     MPI implementations / Implémentations MPI
+   math:  Mathematical libraries / Bibliothèques mathématiques
+   t:     Tools for development / Outils de développement
+
+ 
+
+
+--- executables ---
+/cvmfs/soft.computecanada.ca/gentoo/2023/x86-64-v3/usr/bin/python
+/cvmfs/soft.computecanada.ca/gentoo/2023/x86-64-v3/usr/bin/python3
+/usr/bin/pip
+
+--- python/pip ---
+Python 3.11.4 (main, Nov  4 2023, 03:43:13) [GCC 12.3.1 20230526]
+/cvmfs/soft.computecanada.ca/gentoo/2023/x86-64-v3/usr/lib/python-exec/python3.11/python: No module named pip
+/cvmfs/soft.computecanada.ca/gentoo/2023/x86-64-v3/usr/lib/python-exec/python3.11/python: No module named pip
+
+--- import probe ---
+executable: /cvmfs/soft.computecanada.ca/gentoo/2023/x86-64-v3/usr/lib/python-exec/python3.11/python
+python: 3.11.4 (main, Nov  4 2023, 03:43:13) [GCC 12.3.1 20230526]
+platform: Linux-5.14.0-570.44.1.el9_6.x86_64-x86_64-Intel-R-_Xeon-R-_Platinum_8480+-with-glibc2.37
+prefix: /cvmfs/soft.computecanada.ca/gentoo/2023/x86-64-v3/usr
+base_prefix: /cvmfs/soft.computecanada.ca/gentoo/2023/x86-64-v3/usr
+sitepackages: ['/cvmfs/soft.computecanada.ca/gentoo/2023/x86-64-v3/usr/lib/python3.11/site-packages']
+PYTHONPATH: /cvmfs/soft.computecanada.ca/custom/python/site-packages
+CUDA_VISIBLE_DEVICES: None
+LD_LIBRARY_PATH: None
+numpy: ERROR ModuleNotFoundError: No module named 'numpy'
+scipy: ERROR ModuleNotFoundError: No module named 'scipy'
+yaml: OK version=6.0.1 file=/cvmfs/soft.computecanada.ca/gentoo/2023/x86-64-v3/usr/lib/python3.11/site-packages/yaml/__init__.py
+tensorflow: ERROR ModuleNotFoundError: No module named 'tensorflow'
+sionna: ERROR ModuleNotFoundError: No module named 'sionna'
+tensorflow_deep_probe_error: ModuleNotFoundError No module named 'tensorflow'
+sionna_ldpc_import: ERROR ModuleNotFoundError No module named 'sionna'
+sionna_cdl_imports: ERROR ModuleNotFoundError No module named 'sionna'
+
+--- requirements no-index dry-run ---
+/cvmfs/soft.computecanada.ca/gentoo/2023/x86-64-v3/usr/lib/python-exec/python3.11/python: No module named pip
+
+--- temporary venv --system-site-packages probe ---
+Python 3.11.4 (main, Nov  4 2023, 03:43:13) [GCC 12.3.1 20230526]
+pip 23.2.1 from /home/rsadve1/scratch/Neuro_Symbolic_GRAND/nibi_env_probe_20260429_210434/tmp_venv_current/lib/python3.11/site-packages/pip (python 3.11)
+executable: /home/rsadve1/scratch/Neuro_Symbolic_GRAND/nibi_env_probe_20260429_210434/tmp_venv_current/bin/python
+python: 3.11.4 (main, Nov  4 2023, 03:43:13) [GCC 12.3.1 20230526]
+platform: Linux-5.14.0-570.44.1.el9_6.x86_64-x86_64-Intel-R-_Xeon-R-_Platinum_8480+-with-glibc2.37
+prefix: /home/rsadve1/scratch/Neuro_Symbolic_GRAND/nibi_env_probe_20260429_210434/tmp_venv_current
+base_prefix: /cvmfs/soft.computecanada.ca/gentoo/2023/x86-64-v3/usr
+sitepackages: ['/home/rsadve1/scratch/Neuro_Symbolic_GRAND/nibi_env_probe_20260429_210434/tmp_venv_current/lib/python3.11/site-packages', '/cvmfs/soft.computecanada.ca/gentoo/2023/x86-64-v3/usr/lib/python3.11/site-packages']
+PYTHONPATH: /cvmfs/soft.computecanada.ca/custom/python/site-packages
+CUDA_VISIBLE_DEVICES: None
+LD_LIBRARY_PATH: None
+numpy: ERROR ModuleNotFoundError: No module named 'numpy'
+scipy: ERROR ModuleNotFoundError: No module named 'scipy'
+yaml: OK version=6.0.1 file=/cvmfs/soft.computecanada.ca/gentoo/2023/x86-64-v3/usr/lib/python3.11/site-packages/yaml/__init__.py
+tensorflow: ERROR ModuleNotFoundError: No module named 'tensorflow'
+sionna: ERROR ModuleNotFoundError: No module named 'sionna'
+tensorflow_deep_probe_error: ModuleNotFoundError No module named 'tensorflow'
+sionna_ldpc_import: ERROR ModuleNotFoundError No module named 'sionna'
+sionna_cdl_imports: ERROR ModuleNotFoundError No module named 'sionna'
+
+--- package checks via PYTHONPATH, no install ---
+python: 3.11.4 (main, Nov  4 2023, 03:43:13) [GCC 12.3.1 20230526]
+numpy: MISSING/ERROR ModuleNotFoundError: No module named 'numpy'
+yaml: 6.0.1
+scipy: MISSING/ERROR ModuleNotFoundError: No module named 'scipy'
+tensorflow: MISSING/ERROR ModuleNotFoundError: No module named 'tensorflow'
+sionna: MISSING/ERROR ModuleNotFoundError: No module named 'sionna'
+{'hybrid_bp_nsg.__version__': '15.4.0', 'distribution_version': 'metadata-error:No package metadata was found for hybrid-bp-nsg-channel-aligned', 'python': '/cvmfs/soft.computecanada.ca/gentoo/2023/x86-64-v3/usr/lib/python-exec/python3.11/python', 'cwd': '/scratch/rsadve1/Neuro_Symbolic_GRAND', 'CUDA_VISIBLE_DEVICES': None}
+Traceback (most recent call last):
+  File "/scratch/rsadve1/Neuro_Symbolic_GRAND/scripts/check_config.py", line 5, in <module>
+    from hybrid_bp_nsg.code import build_code
+  File "/home/rsadve1/scratch/Neuro_Symbolic_GRAND/hybrid_bp_nsg/code.py", line 8, in <module>
+    import numpy as np
+ModuleNotFoundError: No module named 'numpy'

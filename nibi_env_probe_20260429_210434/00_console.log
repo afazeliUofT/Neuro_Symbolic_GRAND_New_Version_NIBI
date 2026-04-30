@@ -1,0 +1,2112 @@
+NIBI / Hybrid-GRAND environment probe
+root=/home/rsadve1/scratch/Neuro_Symbolic_GRAND
+out=/home/rsadve1/scratch/Neuro_Symbolic_GRAND/nibi_env_probe_20260429_210434
+user=rsadve1
+host=l2.nibi.sharcnet
+date=2026-04-29T21:04:34-04:00
+
+===== unzip package =====
+Archive:  Hybrid_GRAND_v15_4_AIResidual_ChannelChecked_Standalone.zip
+  inflating: requirements.txt        
+  inflating: pyproject.toml          
+  inflating: README.md               
+  inflating: COMMAND_FLOW.md         
+  inflating: V15_MODIFICATIONS.md    
+   creating: hybrid_bp_nsg/
+ extracting: hybrid_bp_nsg/__init__.py  
+  inflating: hybrid_bp_nsg/config.py  
+  inflating: hybrid_bp_nsg/code.py   
+  inflating: hybrid_bp_nsg/channels.py  
+  inflating: hybrid_bp_nsg/bp.py     
+  inflating: hybrid_bp_nsg/features.py  
+  inflating: hybrid_bp_nsg/model.py  
+  inflating: hybrid_bp_nsg/generate.py  
+  inflating: hybrid_bp_nsg/evaluate.py  
+  inflating: hybrid_bp_nsg/report.py  
+  inflating: hybrid_bp_nsg/cli.py    
+  inflating: hybrid_bp_nsg/selftest.py  
+  inflating: hybrid_bp_nsg/train.py  
+   creating: configs/
+  inflating: configs/fir_hybrid_bp_nsg_full_v15.yaml  
+  inflating: configs/fir_hybrid_bp_nsg_selftest_v15.yaml  
+  inflating: configs/fir_hybrid_bp_nsg_smoke_v15.yaml  
+  inflating: configs/fir_hybrid_bp_nsg_tail_v15.yaml  
+  inflating: configs/fir_hybrid_bp_nsg_fasttrain_v15.yaml  
+   creating: slurm/
+  inflating: slurm/fir_hybrid_bp_nsg_v15_evaluate_report_resume.sbatch  
+  inflating: slurm/fir_hybrid_bp_nsg_v15_generate.sbatch  
+  inflating: slurm/fir_hybrid_bp_nsg_v15_selftest.sbatch  
+  inflating: slurm/fir_hybrid_bp_nsg_v15_smoke.sbatch  
+  inflating: slurm/fir_hybrid_bp_nsg_v15_tail_evaluate_report_resume.sbatch  
+  inflating: slurm/fir_hybrid_bp_nsg_v15_train.sbatch  
+  inflating: slurm/fir_hybrid_bp_nsg_v15_4_channel_probe.sbatch  
+  inflating: slurm/fir_hybrid_bp_nsg_v15_4_fast_generate_train.sbatch  
+  inflating: slurm/fir_hybrid_bp_nsg_v15_4_evaluate_report_resume.sbatch  
+  inflating: slurm/fir_hybrid_bp_nsg_v15_4_generate.sbatch  
+  inflating: slurm/fir_hybrid_bp_nsg_v15_4_selftest.sbatch  
+  inflating: slurm/fir_hybrid_bp_nsg_v15_4_smoke.sbatch  
+  inflating: slurm/fir_hybrid_bp_nsg_v15_4_tail_evaluate_report_resume.sbatch  
+  inflating: slurm/fir_hybrid_bp_nsg_v15_4_train.sbatch  
+   creating: scripts/
+  inflating: scripts/bootstrap_fir_env.sh  
+  inflating: scripts/check_runtime_deps.py  
+  inflating: scripts/check_tf_gpu.py  
+  inflating: scripts/check_config.py  
+  inflating: scripts/check_channel_models.py  
+  inflating: scripts/check_package_version.py  
+  inflating: scripts/check_model_forward.py  
+  inflating: scripts/probe_v15_dataset.py  
+  inflating: scripts/activate_fir_env.sh  
+  inflating: scripts/probe_channel_snr.py  
+  inflating: V15_4_MODIFICATIONS.md  
+
+===== 01_system =====
+timestamp=2026-04-29T21:04:35-04:00
+pwd=/home/rsadve1/scratch/Neuro_Symbolic_GRAND
+command: bash -lc 
+set +e
+echo "whoami=$(whoami)"
+echo "hostname=$(hostname -f 2>/dev/null || hostname)"
+echo "uname=$(uname -a)"
+echo "shell=$SHELL"
+echo "pwd=$PWD"
+echo
+echo "ulimit:"
+ulimit -a
+echo
+echo "df:"
+df -h . "$HOME" 2>/dev/null || true
+echo
+echo "quota:"
+quota -s 2>/dev/null || true
+echo
+echo "lscpu:"
+lscpu 2>/dev/null | sed -n "1,100p" || true
+echo
+echo "nvidia-smi on this node:"
+nvidia-smi 2>/dev/null || true
+
+whoami=rsadve1
+hostname=l2.nibi.sharcnet
+uname=Linux l2.nibi.sharcnet 5.14.0-570.44.1.el9_6.x86_64 #1 SMP PREEMPT_DYNAMIC Wed Sep 17 10:32:11 EDT 2025 x86_64 Intel(R) Xeon(R) Platinum 8480+ GenuineIntel GNU/Linux
+shell=/bin/bash
+pwd=/home/rsadve1/scratch/Neuro_Symbolic_GRAND
+
+ulimit:
+real-time non-blocking time  (microseconds, -R) unlimited
+core file size              (blocks, -c) 0
+data seg size               (kbytes, -d) unlimited
+scheduling priority                 (-e) 0
+file size                   (blocks, -f) unlimited
+pending signals                     (-i) 1030638
+max locked memory           (kbytes, -l) unlimited
+max memory size             (kbytes, -m) unlimited
+open files                          (-n) 1024
+pipe size                (512 bytes, -p) 8
+POSIX message queues         (bytes, -q) 819200
+real-time priority                  (-r) 0
+stack size                  (kbytes, -s) 8192
+cpu time                   (seconds, -t) unlimited
+max user processes                  (-u) 1030638
+virtual memory              (kbytes, -v) unlimited
+file locks                          (-x) unlimited
+
+df:
+Filesystem          Size  Used Avail Use% Mounted on
+10.36.8.1:/scratch  4.5P  3.6P  903T  81% /scratch
+10.36.8.1:/home     200T  139T   62T  70% /home
+
+quota:
+Disk quotas for user rsadve1 (uid 3146031): 
+     Filesystem   space   quota   limit   grace   files   quota   limit   grace
+10.36.8.1:/home   6954M  51200M  71680M            166k    500k    700k        
+
+lscpu:
+Architecture:                            x86_64
+CPU op-mode(s):                          32-bit, 64-bit
+Address sizes:                           46 bits physical, 57 bits virtual
+Byte Order:                              Little Endian
+CPU(s):                                  32
+On-line CPU(s) list:                     0-31
+Vendor ID:                               GenuineIntel
+Model name:                              Intel(R) Xeon(R) Platinum 8480+
+CPU family:                              6
+Model:                                   143
+Thread(s) per core:                      1
+Core(s) per socket:                      32
+Socket(s):                               1
+Stepping:                                8
+BogoMIPS:                                4000.00
+Flags:                                   fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush dts mmx fxsr sse sse2 ss ht syscall nx pdpe1gb rdtscp lm constant_tsc arch_perfmon pebs bts rep_good nopl xtopology cpuid tsc_known_freq pni pclmulqdq dtes64 vmx ssse3 fma cx16 pdcm pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand hypervisor lahf_lm abm 3dnowprefetch cpuid_fault ssbd ibrs ibpb stibp ibrs_enhanced tpr_shadow flexpriority ept vpid ept_ad fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves avx_vnni avx512_bf16 wbnoinvd arat vnmi avx512vbmi umip pku ospke waitpkg avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg avx512_vpopcntdq la57 rdpid bus_lock_detect cldemote movdiri movdir64b fsrm md_clear serialize tsxldtrk amx_bf16 avx512_fp16 amx_tile amx_int8 flush_l1d arch_capabilities
+Virtualization:                          VT-x
+Hypervisor vendor:                       KVM
+Virtualization type:                     full
+L1d cache:                               1 MiB (32 instances)
+L1i cache:                               1 MiB (32 instances)
+L2 cache:                                128 MiB (32 instances)
+L3 cache:                                16 MiB (1 instance)
+NUMA node(s):                            1
+NUMA node0 CPU(s):                       0-31
+Vulnerability Gather data sampling:      Not affected
+Vulnerability Indirect target selection: Not affected
+Vulnerability Itlb multihit:             Not affected
+Vulnerability L1tf:                      Not affected
+Vulnerability Mds:                       Not affected
+Vulnerability Meltdown:                  Not affected
+Vulnerability Mmio stale data:           Not affected
+Vulnerability Reg file data sampling:    Not affected
+Vulnerability Retbleed:                  Not affected
+Vulnerability Spec rstack overflow:      Not affected
+Vulnerability Spec store bypass:         Mitigation; Speculative Store Bypass disabled via prctl
+Vulnerability Spectre v1:                Mitigation; usercopy/swapgs barriers and __user pointer sanitization
+Vulnerability Spectre v2:                Mitigation; Enhanced / Automatic IBRS; IBPB conditional; RSB filling; PBRSB-eIBRS SW sequence; BHI BHI_DIS_S
+Vulnerability Srbds:                     Not affected
+Vulnerability Tsx async abort:           Mitigation; TSX disabled
+
+nvidia-smi on this node:
+NVIDIA-SMI has failed because it couldn't communicate with the NVIDIA driver. Make sure that the latest NVIDIA driver is installed and running.
+
+[exit=0]
+
+===== 02_package =====
+timestamp=2026-04-29T21:04:37-04:00
+pwd=/home/rsadve1/scratch/Neuro_Symbolic_GRAND
+command: bash -lc 
+set +e
+echo "zip:"
+ls -lh Hybrid_GRAND_v15_4_AIResidual_ChannelChecked_Standalone.zip 2>/dev/null || true
+sha256sum Hybrid_GRAND_v15_4_AIResidual_ChannelChecked_Standalone.zip 2>/dev/null || true
+unzip -l Hybrid_GRAND_v15_4_AIResidual_ChannelChecked_Standalone.zip 2>/dev/null | sed -n "1,240p" || true
+echo
+echo "package files:"
+find . -maxdepth 3 -type f | sed "s#^\./##" | sort | head -400
+echo
+echo "pyproject.toml:"
+sed -n "1,240p" pyproject.toml 2>/dev/null || true
+echo
+echo "requirements.txt:"
+cat requirements.txt 2>/dev/null || true
+echo
+echo "bootstrap_fir_env.sh:"
+sed -n "1,260p" scripts/bootstrap_fir_env.sh 2>/dev/null || true
+echo
+echo "activate_fir_env.sh:"
+sed -n "1,220p" scripts/activate_fir_env.sh 2>/dev/null || true
+echo
+echo "v15.4 slurm scripts:"
+for f in slurm/fir_hybrid_bp_nsg_v15_4_*.sbatch; do
+  echo "--- $f"
+  sed -n "1,180p" "$f"
+done 2>/dev/null || true
+
+zip:
+-rw-r----- 1 rsadve1 rsadve1 72K Apr 29 20:31 Hybrid_GRAND_v15_4_AIResidual_ChannelChecked_Standalone.zip
+3ad163590b712dc7dbdd921e16398c293f18f7f8c8b105d2a466dc6428e00dc6  Hybrid_GRAND_v15_4_AIResidual_ChannelChecked_Standalone.zip
+Archive:  Hybrid_GRAND_v15_4_AIResidual_ChannelChecked_Standalone.zip
+  Length      Date    Time    Name
+---------  ---------- -----   ----
+      275  04-28-2026 10:40   requirements.txt
+      410  04-29-2026 10:41   pyproject.toml
+      784  04-29-2026 10:43   README.md
+     1593  04-29-2026 10:43   COMMAND_FLOW.md
+      901  04-29-2026 10:41   V15_MODIFICATIONS.md
+        0  04-29-2026 10:44   hybrid_bp_nsg/
+       23  04-29-2026 10:41   hybrid_bp_nsg/__init__.py
+     7346  04-29-2026 10:41   hybrid_bp_nsg/config.py
+     9980  04-28-2026 10:40   hybrid_bp_nsg/code.py
+    16082  04-29-2026 10:41   hybrid_bp_nsg/channels.py
+     3721  04-28-2026 10:40   hybrid_bp_nsg/bp.py
+    20797  04-28-2026 10:40   hybrid_bp_nsg/features.py
+     8452  04-28-2026 10:40   hybrid_bp_nsg/model.py
+    14559  04-29-2026 10:41   hybrid_bp_nsg/generate.py
+    28389  04-28-2026 10:40   hybrid_bp_nsg/evaluate.py
+     3352  04-28-2026 10:40   hybrid_bp_nsg/report.py
+     1497  04-28-2026 10:40   hybrid_bp_nsg/cli.py
+     1549  04-28-2026 10:40   hybrid_bp_nsg/selftest.py
+    17606  04-29-2026 10:42   hybrid_bp_nsg/train.py
+        0  04-29-2026 10:42   configs/
+     5296  04-29-2026 10:42   configs/fir_hybrid_bp_nsg_full_v15.yaml
+     2517  04-29-2026 10:42   configs/fir_hybrid_bp_nsg_selftest_v15.yaml
+     4924  04-29-2026 10:42   configs/fir_hybrid_bp_nsg_smoke_v15.yaml
+     4994  04-29-2026 10:42   configs/fir_hybrid_bp_nsg_tail_v15.yaml
+     5261  04-29-2026 10:42   configs/fir_hybrid_bp_nsg_fasttrain_v15.yaml
+        0  04-29-2026 10:43   slurm/
+     1750  04-29-2026 10:41   slurm/fir_hybrid_bp_nsg_v15_evaluate_report_resume.sbatch
+     1127  04-29-2026 10:41   slurm/fir_hybrid_bp_nsg_v15_generate.sbatch
+      641  04-28-2026 10:42   slurm/fir_hybrid_bp_nsg_v15_selftest.sbatch
+     1859  04-29-2026 10:41   slurm/fir_hybrid_bp_nsg_v15_smoke.sbatch
+     1568  04-28-2026 10:42   slurm/fir_hybrid_bp_nsg_v15_tail_evaluate_report_resume.sbatch
+     1270  04-29-2026 10:41   slurm/fir_hybrid_bp_nsg_v15_train.sbatch
+      858  04-29-2026 10:43   slurm/fir_hybrid_bp_nsg_v15_4_channel_probe.sbatch
+     1115  04-29-2026 10:43   slurm/fir_hybrid_bp_nsg_v15_4_fast_generate_train.sbatch
+     1750  04-29-2026 10:43   slurm/fir_hybrid_bp_nsg_v15_4_evaluate_report_resume.sbatch
+     1127  04-29-2026 10:43   slurm/fir_hybrid_bp_nsg_v15_4_generate.sbatch
+      641  04-29-2026 10:43   slurm/fir_hybrid_bp_nsg_v15_4_selftest.sbatch
+     1859  04-29-2026 10:43   slurm/fir_hybrid_bp_nsg_v15_4_smoke.sbatch
+     1568  04-29-2026 10:43   slurm/fir_hybrid_bp_nsg_v15_4_tail_evaluate_report_resume.sbatch
+     1270  04-29-2026 10:43   slurm/fir_hybrid_bp_nsg_v15_4_train.sbatch
+        0  04-29-2026 10:44   scripts/
+     1597  04-28-2026 10:40   scripts/bootstrap_fir_env.sh
+      385  04-28-2026 10:40   scripts/check_runtime_deps.py
+      429  04-28-2026 10:40   scripts/check_tf_gpu.py
+     2110  04-29-2026 10:43   scripts/check_config.py
+      550  04-28-2026 10:40   scripts/check_channel_models.py
+      574  04-28-2026 10:40   scripts/check_package_version.py
+     2610  04-28-2026 10:40   scripts/check_model_forward.py
+     3095  04-28-2026 10:40   scripts/probe_v15_dataset.py
+      964  04-28-2026 10:40   scripts/activate_fir_env.sh
+     3070  04-29-2026 10:42   scripts/probe_channel_snr.py
+     1675  04-29-2026 10:43   V15_4_MODIFICATIONS.md
+---------                     -------
+   195770                     52 files
+
+package files:
+COMMAND_FLOW.md
+Hybrid_GRAND_v15_4_AIResidual_ChannelChecked_Standalone.zip
+README.md
+V15_4_MODIFICATIONS.md
+V15_MODIFICATIONS.md
+configs/fir_hybrid_bp_nsg_fasttrain_v15.yaml
+configs/fir_hybrid_bp_nsg_full_v15.yaml
+configs/fir_hybrid_bp_nsg_selftest_v15.yaml
+configs/fir_hybrid_bp_nsg_smoke_v15.yaml
+configs/fir_hybrid_bp_nsg_tail_v15.yaml
+hybrid_bp_nsg/__init__.py
+hybrid_bp_nsg/bp.py
+hybrid_bp_nsg/channels.py
+hybrid_bp_nsg/cli.py
+hybrid_bp_nsg/code.py
+hybrid_bp_nsg/config.py
+hybrid_bp_nsg/evaluate.py
+hybrid_bp_nsg/features.py
+hybrid_bp_nsg/generate.py
+hybrid_bp_nsg/model.py
+hybrid_bp_nsg/report.py
+hybrid_bp_nsg/selftest.py
+hybrid_bp_nsg/train.py
+nibi_env_probe_20260429_210434/00_console.log
+nibi_env_probe_20260429_210434/01_system.txt
+nibi_env_probe_20260429_210434/02_package.txt
+nibi_env_probe_20260429_210434/import_probe.py
+nibi_probe_bundle.sh
+pyproject.toml
+requirements.txt
+scripts/activate_fir_env.sh
+scripts/bootstrap_fir_env.sh
+scripts/check_channel_models.py
+scripts/check_config.py
+scripts/check_model_forward.py
+scripts/check_package_version.py
+scripts/check_runtime_deps.py
+scripts/check_tf_gpu.py
+scripts/probe_channel_snr.py
+scripts/probe_v15_dataset.py
+slurm/fir_hybrid_bp_nsg_v15_4_channel_probe.sbatch
+slurm/fir_hybrid_bp_nsg_v15_4_evaluate_report_resume.sbatch
+slurm/fir_hybrid_bp_nsg_v15_4_fast_generate_train.sbatch
+slurm/fir_hybrid_bp_nsg_v15_4_generate.sbatch
+slurm/fir_hybrid_bp_nsg_v15_4_selftest.sbatch
+slurm/fir_hybrid_bp_nsg_v15_4_smoke.sbatch
+slurm/fir_hybrid_bp_nsg_v15_4_tail_evaluate_report_resume.sbatch
+slurm/fir_hybrid_bp_nsg_v15_4_train.sbatch
+slurm/fir_hybrid_bp_nsg_v15_evaluate_report_resume.sbatch
+slurm/fir_hybrid_bp_nsg_v15_generate.sbatch
+slurm/fir_hybrid_bp_nsg_v15_selftest.sbatch
+slurm/fir_hybrid_bp_nsg_v15_smoke.sbatch
+slurm/fir_hybrid_bp_nsg_v15_tail_evaluate_report_resume.sbatch
+slurm/fir_hybrid_bp_nsg_v15_train.sbatch
+
+pyproject.toml:
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hybrid-bp-nsg-channel-aligned"
+version = "15.4.0"
+description = "Standalone v15 opening-region residual AI/Tanner-GRAND decoder for 5G-style LDPC"
+requires-python = ">=3.10"
+authors = [{name="Hybrid GRAND v15"}]
+dependencies = []
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["hybrid_bp_nsg*"]
+
+requirements.txt:
+# Runtime dependencies for FIR/Compute Canada.
+# Installed into .venv by scripts/bootstrap_fir_env.sh if imports are missing.
+# sionna-no-rt imports as `sionna` and avoids RT dependencies.
+numpy>=2.1,<2.2
+scipy>=1.14
+pyyaml>=6.0
+tensorflow>=2.19,<2.20
+sionna-no-rt>=1.2,<1.3
+
+bootstrap_fir_env.sh:
+#!/usr/bin/env bash
+# Bootstrap the FIR Python environment. Execute normally:
+#   bash scripts/bootstrap_fir_env.sh "$PWD"
+# For interactive use afterwards, source:
+#   source scripts/activate_fir_env.sh
+set -euo pipefail
+cd "${1:-$PWD}"
+if ! type module >/dev/null 2>&1; then
+  for f in /etc/profile.d/modules.sh /etc/profile.d/lmod.sh /cvmfs/soft.computecanada.ca/config/profile/bash.sh /cvmfs/soft.computecanada.ca/config/profile/bash_modules.sh; do
+    [ -r "$f" ] && source "$f"
+  done
+fi
+module load python/3.12 2>/dev/null || true
+module load scipy-stack 2>/dev/null || true
+module load cuda/12.6 2>/dev/null || true
+if [ ! -d .venv ]; then
+  echo "[BOOTSTRAP] creating .venv with system site packages"
+  python -m venv --system-site-packages .venv
+fi
+source .venv/bin/activate
+export PYTHONPATH="$PWD:${PYTHONPATH:-}"
+python -m pip --version
+need_runtime_install="$(python - <<'PY'
+import importlib
+mods = ['numpy', 'scipy', 'yaml', 'tensorflow', 'sionna']
+missing = []
+for m in mods:
+    try:
+        importlib.import_module(m)
+    except Exception as e:
+        missing.append(f'{m}:{type(e).__name__}')
+print('YES' if missing else 'NO')
+if missing:
+    print('missing=' + ','.join(missing))
+PY
+)"
+echo "[BOOTSTRAP] runtime dependency check:"
+echo "$need_runtime_install"
+if echo "$need_runtime_install" | grep -q '^YES'; then
+  echo "[BOOTSTRAP] installing missing runtime dependencies from requirements.txt"
+  python -m pip install --no-index -r requirements.txt || python -m pip install -r requirements.txt
+fi
+python -m pip install -e . --no-deps
+python scripts/check_runtime_deps.py
+
+activate_fir_env.sh:
+#!/usr/bin/env bash
+# Source from repo root:
+#   source scripts/activate_fir_env.sh
+# Loads FIR/Compute Canada modules and activates .venv.
+if [[ "${BASH_SOURCE[0]}" == "$0" ]]; then
+  echo "ERROR: activate_fir_env.sh must be sourced, not executed." >&2
+  echo "Use: source scripts/activate_fir_env.sh" >&2
+  exit 2
+fi
+set +u
+REPO_ROOT="${HYBRID_GRAND_REPO:-$PWD}"
+cd "$REPO_ROOT"
+if ! type module >/dev/null 2>&1; then
+  for f in /etc/profile.d/modules.sh /etc/profile.d/lmod.sh /cvmfs/soft.computecanada.ca/config/profile/bash.sh /cvmfs/soft.computecanada.ca/config/profile/bash_modules.sh; do
+    [ -r "$f" ] && source "$f"
+  done
+fi
+module load python/3.12 2>/dev/null || true
+module load scipy-stack 2>/dev/null || true
+module load cuda/12.6 2>/dev/null || true
+if [ ! -d .venv ]; then
+  echo "ERROR: .venv not found. Run: bash scripts/bootstrap_fir_env.sh \"$PWD\"" >&2
+  return 2
+fi
+source .venv/bin/activate
+export PYTHONPATH="$PWD:${PYTHONPATH:-}"
+set -u
+
+v15.4 slurm scripts:
+--- slurm/fir_hybrid_bp_nsg_v15_4_channel_probe.sbatch
+#!/usr/bin/env bash
+#SBATCH --job-name=hyb-grand-v15-4-channel-probe
+#SBATCH --time=02:00:00
+#SBATCH --partition=gpubase_bygpu_b3
+#SBATCH --cpus-per-task=16
+#SBATCH --mem=64G
+#SBATCH --gpus-per-node=h100:1
+#SBATCH --output=slurm-%x-%j.out
+
+set -euo pipefail
+cd "${SLURM_SUBMIT_DIR:-$PWD}"
+
+bash scripts/bootstrap_fir_env.sh "$PWD"
+source scripts/activate_fir_env.sh
+python -m pip install -e . --no-deps
+
+python scripts/check_package_version.py
+python scripts/check_tf_gpu.py --require-gpu
+python scripts/check_config.py configs/fir_hybrid_bp_nsg_full_v15.yaml
+python scripts/check_channel_models.py --config configs/fir_hybrid_bp_nsg_full_v15.yaml --profiles AWGN CDL_C
+
+python scripts/probe_channel_snr.py \
+  --config configs/fir_hybrid_bp_nsg_full_v15.yaml \
+  --profiles AWGN CDL_C \
+  --snrs 1 2 3 4 5 6 8 10 12 14 16 \
+  --frames 300 \
+  --bp-iters 20
+--- slurm/fir_hybrid_bp_nsg_v15_4_evaluate_report_resume.sbatch
+#!/usr/bin/env bash
+#SBATCH --job-name=hyb-grand-v15-eval
+#SBATCH --time=24:00:00
+#SBATCH --partition=gpubase_bygpu_b3
+#SBATCH --cpus-per-task=32
+#SBATCH --mem=128G
+#SBATCH --gpus-per-node=h100:1
+#SBATCH --output=slurm-%x-%j.out
+#SBATCH --signal=B:USR1@300
+set -euo pipefail
+cd "${SLURM_SUBMIT_DIR:-$PWD}"
+CONFIG="configs/fir_hybrid_bp_nsg_full_v15.yaml"
+OUTDIR="outputs/hybrid_bp_nsg_v15_4_pusch_cdl_channelchecked_full"
+
+bash scripts/bootstrap_fir_env.sh "$PWD"
+source scripts/activate_fir_env.sh
+python scripts/check_package_version.py
+export PYTHONPATH="$PWD:${PYTHONPATH:-}"
+export TF_CPP_MIN_LOG_LEVEL="${TF_CPP_MIN_LOG_LEVEL:-1}"
+export TF_FORCE_GPU_ALLOW_GROWTH=true
+export TF_GPU_ALLOCATOR=cuda_malloc_async
+export OMP_NUM_THREADS=${SLURM_CPUS_PER_TASK:-32}
+export OPENBLAS_NUM_THREADS=${SLURM_CPUS_PER_TASK:-32}
+export MKL_NUM_THREADS=${SLURM_CPUS_PER_TASK:-32}
+export NUMEXPR_NUM_THREADS=${SLURM_CPUS_PER_TASK:-32}
+export TF_NUM_INTRAOP_THREADS=${SLURM_CPUS_PER_TASK:-32}
+export TF_NUM_INTEROP_THREADS=8
+
+on_signal() {
+  echo "[SIGNAL] wall-time/preemption signal received; rebuilding report from completed points if possible."
+  python -m hybrid_bp_nsg.cli report --config "$CONFIG" || true
+  exit 0
+}
+trap on_signal USR1 TERM
+
+python scripts/check_tf_gpu.py --require-gpu
+python scripts/check_config.py "$CONFIG"
+python scripts/check_channel_models.py --config "$CONFIG" --profiles AWGN CDL_C
+
+# v15 evaluate is intrinsically resumable: completed profile/SNR summary.csv files are skipped.
+python -m hybrid_bp_nsg.cli evaluate --config "$CONFIG"
+python -m hybrid_bp_nsg.cli report --config "$CONFIG"
+
+echo "[DONE] v15 resumable evaluation/report complete. Re-submit this same slurm if wall-time interrupted before all points completed."
+--- slurm/fir_hybrid_bp_nsg_v15_4_fast_generate_train.sbatch
+#!/usr/bin/env bash
+#SBATCH --job-name=hyb-grand-v15-4-fast-train
+#SBATCH --time=08:00:00
+#SBATCH --partition=gpubase_bygpu_b3
+#SBATCH --cpus-per-task=16
+#SBATCH --mem=96G
+#SBATCH --gpus-per-node=h100:1
+#SBATCH --output=slurm-%x-%j.out
+
+set -euo pipefail
+cd "${SLURM_SUBMIT_DIR:-$PWD}"
+
+CONFIG="configs/fir_hybrid_bp_nsg_fasttrain_v15.yaml"
+OUT="outputs/hybrid_bp_nsg_v15_4_fasttrain"
+
+bash scripts/bootstrap_fir_env.sh "$PWD"
+source scripts/activate_fir_env.sh
+python -m pip install -e . --no-deps
+
+python scripts/check_package_version.py
+python scripts/check_tf_gpu.py --require-gpu
+python scripts/check_config.py "$CONFIG"
+python scripts/check_model_forward.py --config "$CONFIG" --batch 2
+
+rm -rf "$OUT"
+# Generation is CPU-only to avoid TensorFlow/Sionna CUDA context leaks in workers.
+CUDA_VISIBLE_DEVICES=-1 NVIDIA_VISIBLE_DEVICES=none python -m hybrid_bp_nsg.cli generate --config "$CONFIG"
+python scripts/probe_v15_dataset.py --output "$OUT"
+python -m hybrid_bp_nsg.cli train --config "$CONFIG"
+
+echo "[DONE] fast v15.4 generate+train finished. Inspect $OUT/training/training_history.csv before full run."
+--- slurm/fir_hybrid_bp_nsg_v15_4_generate.sbatch
+#!/usr/bin/env bash
+#SBATCH --job-name=hyb-grand-v15-gen
+#SBATCH --time=18:00:00
+#SBATCH --partition=cpubase_bycore_b3
+#SBATCH --cpus-per-task=32
+#SBATCH --mem=128G
+#SBATCH --output=slurm-%x-%j.out
+set -euo pipefail
+cd "${SLURM_SUBMIT_DIR:-$PWD}"
+bash scripts/bootstrap_fir_env.sh "$PWD"
+source scripts/activate_fir_env.sh
+python scripts/check_package_version.py
+export PYTHONPATH="$PWD:${PYTHONPATH:-}"
+export CUDA_VISIBLE_DEVICES="-1"
+export NVIDIA_VISIBLE_DEVICES="none"
+export OMP_NUM_THREADS=1
+export OPENBLAS_NUM_THREADS=1
+export MKL_NUM_THREADS=1
+export NUMEXPR_NUM_THREADS=1
+export TF_NUM_INTRAOP_THREADS=1
+export TF_NUM_INTEROP_THREADS=1
+python scripts/check_runtime_deps.py || true
+python scripts/check_config.py configs/fir_hybrid_bp_nsg_full_v15.yaml
+python scripts/check_channel_models.py --config configs/fir_hybrid_bp_nsg_full_v15.yaml --profiles AWGN CDL_C
+rm -rf outputs/hybrid_bp_nsg_v15_4_pusch_cdl_channelchecked_full
+python -m hybrid_bp_nsg.cli generate --config configs/fir_hybrid_bp_nsg_full_v15.yaml
+python scripts/probe_v15_dataset.py --output outputs/hybrid_bp_nsg_v15_4_pusch_cdl_channelchecked_full
+--- slurm/fir_hybrid_bp_nsg_v15_4_selftest.sbatch
+#!/usr/bin/env bash
+#SBATCH --job-name=hyb-grand-v15-selftest
+#SBATCH --time=0:30:00
+#SBATCH --partition=cpubase_bycore_b3
+#SBATCH --cpus-per-task=4
+#SBATCH --mem=16G
+#SBATCH --output=slurm-%x-%j.out
+set -euo pipefail
+cd "${SLURM_SUBMIT_DIR:-$PWD}"
+bash scripts/bootstrap_fir_env.sh "$PWD"
+source scripts/activate_fir_env.sh
+python scripts/check_package_version.py
+export PYTHONPATH="$PWD:${PYTHONPATH:-}"
+export CUDA_VISIBLE_DEVICES="-1"
+export NVIDIA_VISIBLE_DEVICES="none"
+python scripts/check_config.py configs/fir_hybrid_bp_nsg_selftest_v15.yaml
+python -m hybrid_bp_nsg.cli selftest --config configs/fir_hybrid_bp_nsg_selftest_v15.yaml
+--- slurm/fir_hybrid_bp_nsg_v15_4_smoke.sbatch
+#!/usr/bin/env bash
+#SBATCH --job-name=hyb-grand-v15-smoke
+#SBATCH --time=8:00:00
+#SBATCH --partition=gpubase_bygpu_b3
+#SBATCH --cpus-per-task=8
+#SBATCH --mem=64G
+#SBATCH --gpus-per-node=h100:1
+#SBATCH --output=slurm-%x-%j.out
+set -euo pipefail
+cd "${SLURM_SUBMIT_DIR:-$PWD}"
+bash scripts/bootstrap_fir_env.sh "$PWD"
+source scripts/activate_fir_env.sh
+python scripts/check_package_version.py
+export PYTHONPATH="$PWD:${PYTHONPATH:-}"
+export TF_CPP_MIN_LOG_LEVEL="${TF_CPP_MIN_LOG_LEVEL:-1}"
+export TF_FORCE_GPU_ALLOW_GROWTH=true
+export TF_GPU_ALLOCATOR=cuda_malloc_async
+export OMP_NUM_THREADS=${SLURM_CPUS_PER_TASK:-8}
+export OPENBLAS_NUM_THREADS=${SLURM_CPUS_PER_TASK:-8}
+export MKL_NUM_THREADS=${SLURM_CPUS_PER_TASK:-8}
+export NUMEXPR_NUM_THREADS=${SLURM_CPUS_PER_TASK:-8}
+export TF_NUM_INTRAOP_THREADS=${SLURM_CPUS_PER_TASK:-8}
+export TF_NUM_INTEROP_THREADS=4
+python scripts/check_tf_gpu.py --require-gpu
+python scripts/check_config.py configs/fir_hybrid_bp_nsg_smoke_v15.yaml
+python scripts/check_channel_models.py --config configs/fir_hybrid_bp_nsg_smoke_v15.yaml --profiles AWGN CDL_C
+python scripts/check_model_forward.py --config configs/fir_hybrid_bp_nsg_smoke_v15.yaml --batch 2
+rm -rf outputs/hybrid_bp_nsg_v15_4_pusch_cdl_smoke
+CUDA_VISIBLE_DEVICES="-1" NVIDIA_VISIBLE_DEVICES="none" OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1 TF_NUM_INTRAOP_THREADS=1 TF_NUM_INTEROP_THREADS=1 python -m hybrid_bp_nsg.cli generate --config configs/fir_hybrid_bp_nsg_smoke_v15.yaml
+python scripts/probe_v15_dataset.py --output outputs/hybrid_bp_nsg_v15_4_pusch_cdl_smoke
+python -m hybrid_bp_nsg.cli train --config configs/fir_hybrid_bp_nsg_smoke_v15.yaml
+python -m hybrid_bp_nsg.cli evaluate --config configs/fir_hybrid_bp_nsg_smoke_v15.yaml
+python -m hybrid_bp_nsg.cli report --config configs/fir_hybrid_bp_nsg_smoke_v15.yaml
+--- slurm/fir_hybrid_bp_nsg_v15_4_tail_evaluate_report_resume.sbatch
+#!/usr/bin/env bash
+#SBATCH --job-name=hyb-grand-v15-tail
+#SBATCH --time=24:00:00
+#SBATCH --partition=gpubase_bygpu_b3
+#SBATCH --cpus-per-task=32
+#SBATCH --mem=128G
+#SBATCH --gpus-per-node=h100:1
+#SBATCH --output=slurm-%x-%j.out
+#SBATCH --signal=B:USR1@300
+set -euo pipefail
+cd "${SLURM_SUBMIT_DIR:-$PWD}"
+CONFIG="configs/fir_hybrid_bp_nsg_tail_v15.yaml"
+
+bash scripts/bootstrap_fir_env.sh "$PWD"
+source scripts/activate_fir_env.sh
+python scripts/check_package_version.py
+export PYTHONPATH="$PWD:${PYTHONPATH:-}"
+export TF_CPP_MIN_LOG_LEVEL="${TF_CPP_MIN_LOG_LEVEL:-1}"
+export TF_FORCE_GPU_ALLOW_GROWTH=true
+export TF_GPU_ALLOCATOR=cuda_malloc_async
+export OMP_NUM_THREADS=${SLURM_CPUS_PER_TASK:-32}
+export OPENBLAS_NUM_THREADS=${SLURM_CPUS_PER_TASK:-32}
+export MKL_NUM_THREADS=${SLURM_CPUS_PER_TASK:-32}
+export NUMEXPR_NUM_THREADS=${SLURM_CPUS_PER_TASK:-32}
+export TF_NUM_INTRAOP_THREADS=${SLURM_CPUS_PER_TASK:-32}
+export TF_NUM_INTEROP_THREADS=8
+
+on_signal() {
+  echo "[SIGNAL] wall-time/preemption signal received; rebuilding tail report from completed points if possible."
+  python -m hybrid_bp_nsg.cli report --config "$CONFIG" || true
+  exit 0
+}
+trap on_signal USR1 TERM
+
+python scripts/check_tf_gpu.py --require-gpu
+python scripts/check_config.py "$CONFIG"
+python scripts/check_channel_models.py --config "$CONFIG" --profiles AWGN CDL_C
+python -m hybrid_bp_nsg.cli evaluate --config "$CONFIG"
+python -m hybrid_bp_nsg.cli report --config "$CONFIG"
+
+echo "[DONE] v15 resumable tail evaluation/report complete. Re-submit this same slurm if wall-time interrupted."
+--- slurm/fir_hybrid_bp_nsg_v15_4_train.sbatch
+#!/usr/bin/env bash
+#SBATCH --job-name=hyb-grand-v15-train
+#SBATCH --time=12:00:00
+#SBATCH --partition=gpubase_bygpu_b3
+#SBATCH --cpus-per-task=32
+#SBATCH --mem=128G
+#SBATCH --gpus-per-node=h100:1
+#SBATCH --output=slurm-%x-%j.out
+set -euo pipefail
+cd "${SLURM_SUBMIT_DIR:-$PWD}"
+bash scripts/bootstrap_fir_env.sh "$PWD"
+source scripts/activate_fir_env.sh
+python scripts/check_package_version.py
+export PYTHONPATH="$PWD:${PYTHONPATH:-}"
+export TF_CPP_MIN_LOG_LEVEL="${TF_CPP_MIN_LOG_LEVEL:-1}"
+export TF_FORCE_GPU_ALLOW_GROWTH=true
+export TF_GPU_ALLOCATOR=cuda_malloc_async
+export OMP_NUM_THREADS=${SLURM_CPUS_PER_TASK:-32}
+export OPENBLAS_NUM_THREADS=${SLURM_CPUS_PER_TASK:-32}
+export MKL_NUM_THREADS=${SLURM_CPUS_PER_TASK:-32}
+export NUMEXPR_NUM_THREADS=${SLURM_CPUS_PER_TASK:-32}
+export TF_NUM_INTRAOP_THREADS=${SLURM_CPUS_PER_TASK:-32}
+export TF_NUM_INTEROP_THREADS=8
+python scripts/check_tf_gpu.py --require-gpu
+python scripts/check_config.py configs/fir_hybrid_bp_nsg_full_v15.yaml
+python scripts/check_model_forward.py --config configs/fir_hybrid_bp_nsg_full_v15.yaml --batch 2
+python scripts/probe_v15_dataset.py --output outputs/hybrid_bp_nsg_v15_4_pusch_cdl_channelchecked_full
+python -m hybrid_bp_nsg.cli train --config configs/fir_hybrid_bp_nsg_full_v15.yaml
+[exit=0]
+
+===== 03_slurm =====
+timestamp=2026-04-29T21:04:39-04:00
+pwd=/home/rsadve1/scratch/Neuro_Symbolic_GRAND
+command: bash -lc 
+set +e
+command -v sbatch || true
+command -v sinfo || true
+command -v scontrol || true
+sbatch --version 2>/dev/null || true
+echo
+echo "sinfo:"
+sinfo -o "%P %.8a %.10l %.6D %G %N" 2>/dev/null | sed -n "1,160p" || true
+echo
+echo "scontrol show partition:"
+scontrol show partition 2>/dev/null | sed -n "1,300p" || true
+echo
+echo "current user queue:"
+squeue -u "${USER:-$LOGNAME}" 2>/dev/null | sed -n "1,120p" || true
+
+/opt/software/slurm/bin/sbatch
+/opt/software/slurm/bin/sinfo
+/opt/software/slurm/bin/scontrol
+slurm 24.11.7
+
+sinfo:
+PARTITION    AVAIL  TIMELIMIT  NODES GRES NODELIST
+cpubase_interac       up    8:00:00    700 (null) c[1-700]
+cpubackfill       up 1-00:00:00    707 (null) c[1-169,173-700],m[1-10]
+cpubase_bycore_b1       up    3:00:00    697 (null) c[1-169,173-700]
+cpubase_bycore_b2       up   12:00:00    697 (null) c[1-169,173-700]
+cpubase_bycore_b3       up 1-00:00:00    697 (null) c[1-169,173-700]
+cpubase_bycore_b4       up 3-00:00:00    697 (null) c[1-169,173-700]
+cpubase_bycore_b5       up 7-00:00:00    697 (null) c[1-169,173-700]
+cpubase_bynode_b1       up    3:00:00    697 (null) c[1-169,173-700]
+cpubase_bynode_b2       up   12:00:00    697 (null) c[1-169,173-700]
+cpubase_bynode_b3       up 1-00:00:00    697 (null) c[1-169,173-700]
+cpubase_bynode_b4       up 3-00:00:00    697 (null) c[1-169,173-700]
+cpubase_bynode_b5       up 7-00:00:00    697 (null) c[1-169,173-700]
+cpularge_interac       up    8:00:00    511 (null) c[200-700],m[1-10]
+cpularge_bycore_b1       up    3:00:00    211 (null) c[500-700],m[1-10]
+cpularge_bycore_b2       up   12:00:00    211 (null) c[500-700],m[1-10]
+cpularge_bycore_b3       up 1-00:00:00    211 (null) c[500-700],m[1-10]
+cpularge_bycore_b4       up 3-00:00:00    211 (null) c[500-700],m[1-10]
+cpularge_bycore_b5       up 7-00:00:00    111 (null) c[600-700],m[1-10]
+cpularge_bynode_b1       up    3:00:00     10 (null) m[1-10]
+cpularge_bynode_b2       up   12:00:00     10 (null) m[1-10]
+cpularge_bynode_b3       up 1-00:00:00     10 (null) m[1-10]
+cpularge_bynode_b4       up 3-00:00:00     10 (null) m[1-10]
+cpularge_bynode_b5       up 7-00:00:00     10 (null) m[1-10]
+interac       up    8:00:00      2 (null) c[170-171]
+gpubase_interac       up    8:00:00      1 gpu:nvidia_h100_80gb_hbm3_1g.10gb:16,gpu:nvidia_h100_80gb_hbm3_2g.20gb:8,gpu:nvidia_h100_80gb_hbm3_3g.40gb:8 g37
+gpubase_interac       up    8:00:00      2 gpu:h100:8(S:0-3) g[4-5]
+gpubase_interac       up    8:00:00     24 gpu:h100:8 g[6-29]
+gpubase_interac       up    8:00:00      7 gpu:nvidia_h100_80gb_hbm3_3g.40gb:8(S:0-3),gpu:nvidia_h100_80gb_hbm3_2g.20gb:8(S:0-3),gpu:nvidia_h100_80gb_hbm3_1g.10gb:16(S:0-3) g[30-36]
+gpubase_interac       up    8:00:00      3 gpu:nvidia_h100_80gb_hbm3_1g.10gb:56(S:0-3) g[1-3]
+gpubase_interac       up    8:00:00      1 gpu:a100:8 o1
+gpubase_interac       up    8:00:00      6 gpu:mi300a:4 u[1-6]
+gpubackfill       up 1-00:00:00      1 gpu:nvidia_h100_80gb_hbm3_1g.10gb:16,gpu:nvidia_h100_80gb_hbm3_2g.20gb:8,gpu:nvidia_h100_80gb_hbm3_3g.40gb:8 g37
+gpubackfill       up 1-00:00:00      2 gpu:h100:8(S:0-3) g[4-5]
+gpubackfill       up 1-00:00:00     24 gpu:h100:8 g[6-29]
+gpubackfill       up 1-00:00:00      7 gpu:nvidia_h100_80gb_hbm3_3g.40gb:8(S:0-3),gpu:nvidia_h100_80gb_hbm3_2g.20gb:8(S:0-3),gpu:nvidia_h100_80gb_hbm3_1g.10gb:16(S:0-3) g[30-36]
+gpubackfill       up 1-00:00:00      3 gpu:nvidia_h100_80gb_hbm3_1g.10gb:56(S:0-3) g[1-3]
+gpubackfill       up 1-00:00:00      1 gpu:a100:8 o1
+gpubackfill       up 1-00:00:00      6 gpu:mi300a:4 u[1-6]
+gpubase_bygpu_b1       up    3:00:00      1 gpu:nvidia_h100_80gb_hbm3_1g.10gb:16,gpu:nvidia_h100_80gb_hbm3_2g.20gb:8,gpu:nvidia_h100_80gb_hbm3_3g.40gb:8 g37
+gpubase_bygpu_b1       up    3:00:00      2 gpu:h100:8(S:0-3) g[4-5]
+gpubase_bygpu_b1       up    3:00:00     24 gpu:h100:8 g[6-29]
+gpubase_bygpu_b1       up    3:00:00      7 gpu:nvidia_h100_80gb_hbm3_3g.40gb:8(S:0-3),gpu:nvidia_h100_80gb_hbm3_2g.20gb:8(S:0-3),gpu:nvidia_h100_80gb_hbm3_1g.10gb:16(S:0-3) g[30-36]
+gpubase_bygpu_b1       up    3:00:00      3 gpu:nvidia_h100_80gb_hbm3_1g.10gb:56(S:0-3) g[1-3]
+gpubase_bygpu_b1       up    3:00:00      6 gpu:mi300a:4 u[1-6]
+gpubase_bygpu_b2       up   12:00:00      1 gpu:nvidia_h100_80gb_hbm3_1g.10gb:16,gpu:nvidia_h100_80gb_hbm3_2g.20gb:8,gpu:nvidia_h100_80gb_hbm3_3g.40gb:8 g37
+gpubase_bygpu_b2       up   12:00:00      2 gpu:h100:8(S:0-3) g[4-5]
+gpubase_bygpu_b2       up   12:00:00     24 gpu:h100:8 g[6-29]
+gpubase_bygpu_b2       up   12:00:00      7 gpu:nvidia_h100_80gb_hbm3_3g.40gb:8(S:0-3),gpu:nvidia_h100_80gb_hbm3_2g.20gb:8(S:0-3),gpu:nvidia_h100_80gb_hbm3_1g.10gb:16(S:0-3) g[30-36]
+gpubase_bygpu_b2       up   12:00:00      3 gpu:nvidia_h100_80gb_hbm3_1g.10gb:56(S:0-3) g[1-3]
+gpubase_bygpu_b2       up   12:00:00      6 gpu:mi300a:4 u[1-6]
+gpubase_bygpu_b3       up 1-00:00:00      1 gpu:nvidia_h100_80gb_hbm3_1g.10gb:16,gpu:nvidia_h100_80gb_hbm3_2g.20gb:8,gpu:nvidia_h100_80gb_hbm3_3g.40gb:8 g37
+gpubase_bygpu_b3       up 1-00:00:00      2 gpu:h100:8(S:0-3) g[4-5]
+gpubase_bygpu_b3       up 1-00:00:00     24 gpu:h100:8 g[6-29]
+gpubase_bygpu_b3       up 1-00:00:00      7 gpu:nvidia_h100_80gb_hbm3_3g.40gb:8(S:0-3),gpu:nvidia_h100_80gb_hbm3_2g.20gb:8(S:0-3),gpu:nvidia_h100_80gb_hbm3_1g.10gb:16(S:0-3) g[30-36]
+gpubase_bygpu_b3       up 1-00:00:00      3 gpu:nvidia_h100_80gb_hbm3_1g.10gb:56(S:0-3) g[1-3]
+gpubase_bygpu_b3       up 1-00:00:00      6 gpu:mi300a:4 u[1-6]
+gpubase_bygpu_b4       up 3-00:00:00      1 gpu:nvidia_h100_80gb_hbm3_1g.10gb:16,gpu:nvidia_h100_80gb_hbm3_2g.20gb:8,gpu:nvidia_h100_80gb_hbm3_3g.40gb:8 g37
+gpubase_bygpu_b4       up 3-00:00:00      2 gpu:h100:8(S:0-3) g[4-5]
+gpubase_bygpu_b4       up 3-00:00:00     24 gpu:h100:8 g[6-29]
+gpubase_bygpu_b4       up 3-00:00:00      7 gpu:nvidia_h100_80gb_hbm3_3g.40gb:8(S:0-3),gpu:nvidia_h100_80gb_hbm3_2g.20gb:8(S:0-3),gpu:nvidia_h100_80gb_hbm3_1g.10gb:16(S:0-3) g[30-36]
+gpubase_bygpu_b4       up 3-00:00:00      3 gpu:nvidia_h100_80gb_hbm3_1g.10gb:56(S:0-3) g[1-3]
+gpubase_bygpu_b4       up 3-00:00:00      6 gpu:mi300a:4 u[1-6]
+gpubase_bygpu_b5       up 7-00:00:00      1 gpu:nvidia_h100_80gb_hbm3_1g.10gb:16,gpu:nvidia_h100_80gb_hbm3_2g.20gb:8,gpu:nvidia_h100_80gb_hbm3_3g.40gb:8 g37
+gpubase_bygpu_b5       up 7-00:00:00      2 gpu:h100:8(S:0-3) g[4-5]
+gpubase_bygpu_b5       up 7-00:00:00     24 gpu:h100:8 g[6-29]
+gpubase_bygpu_b5       up 7-00:00:00      7 gpu:nvidia_h100_80gb_hbm3_3g.40gb:8(S:0-3),gpu:nvidia_h100_80gb_hbm3_2g.20gb:8(S:0-3),gpu:nvidia_h100_80gb_hbm3_1g.10gb:16(S:0-3) g[30-36]
+gpubase_bygpu_b5       up 7-00:00:00      3 gpu:nvidia_h100_80gb_hbm3_1g.10gb:56(S:0-3) g[1-3]
+gpubase_bygpu_b5       up 7-00:00:00      6 gpu:mi300a:4 u[1-6]
+gpubase_bynode_b1       up    3:00:00      1 gpu:nvidia_h100_80gb_hbm3_1g.10gb:16,gpu:nvidia_h100_80gb_hbm3_2g.20gb:8,gpu:nvidia_h100_80gb_hbm3_3g.40gb:8 g37
+gpubase_bynode_b1       up    3:00:00      2 gpu:h100:8(S:0-3) g[4-5]
+gpubase_bynode_b1       up    3:00:00     24 gpu:h100:8 g[6-29]
+gpubase_bynode_b1       up    3:00:00      7 gpu:nvidia_h100_80gb_hbm3_3g.40gb:8(S:0-3),gpu:nvidia_h100_80gb_hbm3_2g.20gb:8(S:0-3),gpu:nvidia_h100_80gb_hbm3_1g.10gb:16(S:0-3) g[30-36]
+gpubase_bynode_b1       up    3:00:00      3 gpu:nvidia_h100_80gb_hbm3_1g.10gb:56(S:0-3) g[1-3]
+gpubase_bynode_b1       up    3:00:00      6 gpu:mi300a:4 u[1-6]
+gpubase_bynode_b2       up   12:00:00      1 gpu:nvidia_h100_80gb_hbm3_1g.10gb:16,gpu:nvidia_h100_80gb_hbm3_2g.20gb:8,gpu:nvidia_h100_80gb_hbm3_3g.40gb:8 g37
+gpubase_bynode_b2       up   12:00:00      2 gpu:h100:8(S:0-3) g[4-5]
+gpubase_bynode_b2       up   12:00:00     24 gpu:h100:8 g[6-29]
+gpubase_bynode_b2       up   12:00:00      7 gpu:nvidia_h100_80gb_hbm3_3g.40gb:8(S:0-3),gpu:nvidia_h100_80gb_hbm3_2g.20gb:8(S:0-3),gpu:nvidia_h100_80gb_hbm3_1g.10gb:16(S:0-3) g[30-36]
+gpubase_bynode_b2       up   12:00:00      3 gpu:nvidia_h100_80gb_hbm3_1g.10gb:56(S:0-3) g[1-3]
+gpubase_bynode_b2       up   12:00:00      6 gpu:mi300a:4 u[1-6]
+gpubase_bynode_b3       up 1-00:00:00      1 gpu:nvidia_h100_80gb_hbm3_1g.10gb:16,gpu:nvidia_h100_80gb_hbm3_2g.20gb:8,gpu:nvidia_h100_80gb_hbm3_3g.40gb:8 g37
+gpubase_bynode_b3       up 1-00:00:00      2 gpu:h100:8(S:0-3) g[4-5]
+gpubase_bynode_b3       up 1-00:00:00     24 gpu:h100:8 g[6-29]
+gpubase_bynode_b3       up 1-00:00:00      7 gpu:nvidia_h100_80gb_hbm3_3g.40gb:8(S:0-3),gpu:nvidia_h100_80gb_hbm3_2g.20gb:8(S:0-3),gpu:nvidia_h100_80gb_hbm3_1g.10gb:16(S:0-3) g[30-36]
+gpubase_bynode_b3       up 1-00:00:00      3 gpu:nvidia_h100_80gb_hbm3_1g.10gb:56(S:0-3) g[1-3]
+gpubase_bynode_b3       up 1-00:00:00      6 gpu:mi300a:4 u[1-6]
+gpubase_bynode_b4       up 3-00:00:00      1 gpu:nvidia_h100_80gb_hbm3_1g.10gb:16,gpu:nvidia_h100_80gb_hbm3_2g.20gb:8,gpu:nvidia_h100_80gb_hbm3_3g.40gb:8 g37
+gpubase_bynode_b4       up 3-00:00:00      2 gpu:h100:8(S:0-3) g[4-5]
+gpubase_bynode_b4       up 3-00:00:00     24 gpu:h100:8 g[6-29]
+gpubase_bynode_b4       up 3-00:00:00      7 gpu:nvidia_h100_80gb_hbm3_3g.40gb:8(S:0-3),gpu:nvidia_h100_80gb_hbm3_2g.20gb:8(S:0-3),gpu:nvidia_h100_80gb_hbm3_1g.10gb:16(S:0-3) g[30-36]
+gpubase_bynode_b4       up 3-00:00:00      3 gpu:nvidia_h100_80gb_hbm3_1g.10gb:56(S:0-3) g[1-3]
+gpubase_bynode_b4       up 3-00:00:00      6 gpu:mi300a:4 u[1-6]
+gpubase_bynode_b5       up 7-00:00:00      1 gpu:nvidia_h100_80gb_hbm3_1g.10gb:16,gpu:nvidia_h100_80gb_hbm3_2g.20gb:8,gpu:nvidia_h100_80gb_hbm3_3g.40gb:8 g37
+gpubase_bynode_b5       up 7-00:00:00      2 gpu:h100:8(S:0-3) g[4-5]
+gpubase_bynode_b5       up 7-00:00:00     24 gpu:h100:8 g[6-29]
+gpubase_bynode_b5       up 7-00:00:00      7 gpu:nvidia_h100_80gb_hbm3_3g.40gb:8(S:0-3),gpu:nvidia_h100_80gb_hbm3_2g.20gb:8(S:0-3),gpu:nvidia_h100_80gb_hbm3_1g.10gb:16(S:0-3) g[30-36]
+gpubase_bynode_b5       up 7-00:00:00      3 gpu:nvidia_h100_80gb_hbm3_1g.10gb:56(S:0-3) g[1-3]
+gpubase_bynode_b5       up 7-00:00:00      6 gpu:mi300a:4 u[1-6]
+ood       up    8:00:00      4 gpu:t4:4 o[28-31]
+ood_over       up 7-00:00:00      3 gpu:t4:4 o[32-34]
+
+scontrol show partition:
+PartitionName=cpubase_interac
+   AllowGroups=ALL AllowAccounts=ALL AllowQos=ALL
+   AllocNodes=ALL Default=NO QoS=interac
+   DefaultTime=00:15:00 DisableRootJobs=YES ExclusiveUser=NO ExclusiveTopo=NO GraceTime=0 Hidden=NO
+   MaxNodes=UNLIMITED MaxTime=08:00:00 MinNodes=1 LLN=NO MaxCPUsPerNode=UNLIMITED MaxCPUsPerSocket=UNLIMITED
+   Nodes=c[1-700]
+   PriorityJobFactor=2 PriorityTier=10 RootOnly=NO ReqResv=NO OverSubscribe=NO
+   OverTimeLimit=NONE PreemptMode=OFF
+   State=UP TotalCPUs=134400 TotalNodes=700 SelectTypeParameters=NONE
+   JobDefaults=(null)
+   DefMemPerCPU=256 MaxMemPerNode=UNLIMITED
+   TRES=cpu=134400,mem=536200000M,node=700,billing=134400000
+   TRESBillingWeights=CPU=1000,Mem=250G
+
+PartitionName=cpubackfill
+   AllowGroups=ALL AllowAccounts=ALL AllowQos=ALL
+   AllocNodes=ALL Default=NO QoS=N/A
+   DefaultTime=00:15:00 DisableRootJobs=YES ExclusiveUser=NO ExclusiveTopo=NO GraceTime=0 Hidden=NO
+   MaxNodes=UNLIMITED MaxTime=1-00:00:00 MinNodes=1 LLN=NO MaxCPUsPerNode=UNLIMITED MaxCPUsPerSocket=UNLIMITED
+   Nodes=c[1-169,173-700],m[1-10]
+   PriorityJobFactor=1 PriorityTier=1 RootOnly=NO ReqResv=NO OverSubscribe=NO
+   OverTimeLimit=NONE PreemptMode=OFF
+   State=UP TotalCPUs=135744 TotalNodes=707 SelectTypeParameters=NONE
+   JobDefaults=(null)
+   DefMemPerCPU=256 MaxMemPerNode=UNLIMITED
+   TRES=cpu=135744,mem=595342000M,node=707,billing=145347167
+   TRESBillingWeights=CPU=1000,Mem=250G
+
+PartitionName=cpubase_bycore_b1
+   AllowGroups=ALL AllowAccounts=ALL AllowQos=ALL
+   AllocNodes=ALL Default=NO QoS=N/A
+   DefaultTime=00:15:00 DisableRootJobs=YES ExclusiveUser=NO ExclusiveTopo=NO GraceTime=0 Hidden=NO
+   MaxNodes=UNLIMITED MaxTime=03:00:00 MinNodes=1 LLN=NO MaxCPUsPerNode=UNLIMITED MaxCPUsPerSocket=UNLIMITED
+   Nodes=c[1-169,173-700]
+   PriorityJobFactor=2 PriorityTier=5 RootOnly=NO ReqResv=NO OverSubscribe=NO
+   OverTimeLimit=NONE PreemptMode=OFF
+   State=UP TotalCPUs=133824 TotalNodes=697 SelectTypeParameters=NONE
+   JobDefaults=(null)
+   DefMemPerCPU=256 MaxMemPerNode=UNLIMITED
+   TRES=cpu=133824,mem=533902000M,node=697,billing=133824000
+   TRESBillingWeights=CPU=1000,Mem=250G
+
+PartitionName=cpubase_bycore_b2
+   AllowGroups=ALL AllowAccounts=ALL AllowQos=ALL
+   AllocNodes=ALL Default=NO QoS=N/A
+   DefaultTime=00:15:00 DisableRootJobs=YES ExclusiveUser=NO ExclusiveTopo=NO GraceTime=0 Hidden=NO
+   MaxNodes=UNLIMITED MaxTime=12:00:00 MinNodes=1 LLN=NO MaxCPUsPerNode=UNLIMITED MaxCPUsPerSocket=UNLIMITED
+   Nodes=c[1-169,173-700]
+   PriorityJobFactor=2 PriorityTier=5 RootOnly=NO ReqResv=NO OverSubscribe=NO
+   OverTimeLimit=NONE PreemptMode=OFF
+   State=UP TotalCPUs=133824 TotalNodes=697 SelectTypeParameters=NONE
+   JobDefaults=(null)
+   DefMemPerCPU=256 MaxMemPerNode=UNLIMITED
+   TRES=cpu=133824,mem=533902000M,node=697,billing=133824000
+   TRESBillingWeights=CPU=1000,Mem=250G
+
+PartitionName=cpubase_bycore_b3
+   AllowGroups=ALL AllowAccounts=ALL AllowQos=ALL
+   AllocNodes=ALL Default=NO QoS=N/A
+   DefaultTime=00:15:00 DisableRootJobs=YES ExclusiveUser=NO ExclusiveTopo=NO GraceTime=0 Hidden=NO
+   MaxNodes=UNLIMITED MaxTime=1-00:00:00 MinNodes=1 LLN=NO MaxCPUsPerNode=UNLIMITED MaxCPUsPerSocket=UNLIMITED
+   Nodes=c[1-169,173-700]
+   PriorityJobFactor=2 PriorityTier=5 RootOnly=NO ReqResv=NO OverSubscribe=NO
+   OverTimeLimit=NONE PreemptMode=OFF
+   State=UP TotalCPUs=133824 TotalNodes=697 SelectTypeParameters=NONE
+   JobDefaults=(null)
+   DefMemPerCPU=256 MaxMemPerNode=UNLIMITED
+   TRES=cpu=133824,mem=533902000M,node=697,billing=133824000
+   TRESBillingWeights=CPU=1000,Mem=250G
+
+PartitionName=cpubase_bycore_b4
+   AllowGroups=ALL AllowAccounts=ALL AllowQos=ALL
+   AllocNodes=ALL Default=NO QoS=N/A
+   DefaultTime=00:15:00 DisableRootJobs=YES ExclusiveUser=NO ExclusiveTopo=NO GraceTime=0 Hidden=NO
+   MaxNodes=UNLIMITED MaxTime=3-00:00:00 MinNodes=1 LLN=NO MaxCPUsPerNode=UNLIMITED MaxCPUsPerSocket=UNLIMITED
+   Nodes=c[1-169,173-700]
+   PriorityJobFactor=2 PriorityTier=5 RootOnly=NO ReqResv=NO OverSubscribe=NO
+   OverTimeLimit=NONE PreemptMode=OFF
+   State=UP TotalCPUs=133824 TotalNodes=697 SelectTypeParameters=NONE
+   JobDefaults=(null)
+   DefMemPerCPU=256 MaxMemPerNode=UNLIMITED
+   TRES=cpu=133824,mem=533902000M,node=697,billing=133824000
+   TRESBillingWeights=CPU=1000,Mem=250G
+
+PartitionName=cpubase_bycore_b5
+   AllowGroups=ALL AllowAccounts=ALL AllowQos=ALL
+   AllocNodes=ALL Default=NO QoS=N/A
+   DefaultTime=00:15:00 DisableRootJobs=YES ExclusiveUser=NO ExclusiveTopo=NO GraceTime=0 Hidden=NO
+   MaxNodes=UNLIMITED MaxTime=7-00:00:00 MinNodes=1 LLN=NO MaxCPUsPerNode=UNLIMITED MaxCPUsPerSocket=UNLIMITED
+   Nodes=c[1-169,173-700]
+   PriorityJobFactor=2 PriorityTier=5 RootOnly=NO ReqResv=NO OverSubscribe=NO
+   OverTimeLimit=NONE PreemptMode=OFF
+   State=UP TotalCPUs=133824 TotalNodes=697 SelectTypeParameters=NONE
+   JobDefaults=(null)
+   DefMemPerCPU=256 MaxMemPerNode=UNLIMITED
+   TRES=cpu=133824,mem=533902000M,node=697,billing=133824000
+   TRESBillingWeights=CPU=1000,Mem=250G
+
+PartitionName=cpubase_bynode_b1
+   AllowGroups=ALL AllowAccounts=ALL AllowQos=ALL
+   AllocNodes=ALL Default=NO QoS=N/A
+   DefaultTime=00:15:00 DisableRootJobs=YES ExclusiveUser=NO ExclusiveTopo=NO GraceTime=0 Hidden=NO
+   MaxNodes=UNLIMITED MaxTime=03:00:00 MinNodes=1 LLN=NO MaxCPUsPerNode=UNLIMITED MaxCPUsPerSocket=UNLIMITED
+   Nodes=c[1-169,173-700]
+   PriorityJobFactor=12 PriorityTier=5 RootOnly=NO ReqResv=NO OverSubscribe=NO
+   OverTimeLimit=NONE PreemptMode=OFF
+   State=UP TotalCPUs=133824 TotalNodes=697 SelectTypeParameters=NONE
+   JobDefaults=(null)
+   DefMemPerCPU=256 MaxMemPerNode=UNLIMITED
+   TRES=cpu=133824,mem=533902000M,node=697,billing=133824000
+   TRESBillingWeights=CPU=1000,Mem=250G
+
+PartitionName=cpubase_bynode_b2
+   AllowGroups=ALL AllowAccounts=ALL AllowQos=ALL
+   AllocNodes=ALL Default=NO QoS=N/A
+   DefaultTime=00:15:00 DisableRootJobs=YES ExclusiveUser=NO ExclusiveTopo=NO GraceTime=0 Hidden=NO
+   MaxNodes=UNLIMITED MaxTime=12:00:00 MinNodes=1 LLN=NO MaxCPUsPerNode=UNLIMITED MaxCPUsPerSocket=UNLIMITED
+   Nodes=c[1-169,173-700]
+   PriorityJobFactor=10 PriorityTier=10 RootOnly=NO ReqResv=NO OverSubscribe=NO
+   OverTimeLimit=NONE PreemptMode=OFF
+   State=UP TotalCPUs=133824 TotalNodes=697 SelectTypeParameters=NONE
+   JobDefaults=(null)
+   DefMemPerCPU=256 MaxMemPerNode=UNLIMITED
+   TRES=cpu=133824,mem=533902000M,node=697,billing=133824000
+   TRESBillingWeights=CPU=1000,Mem=250G
+
+PartitionName=cpubase_bynode_b3
+   AllowGroups=ALL AllowAccounts=ALL AllowQos=ALL
+   AllocNodes=ALL Default=NO QoS=N/A
+   DefaultTime=00:15:00 DisableRootJobs=YES ExclusiveUser=NO ExclusiveTopo=NO GraceTime=0 Hidden=NO
+   MaxNodes=UNLIMITED MaxTime=1-00:00:00 MinNodes=1 LLN=NO MaxCPUsPerNode=UNLIMITED MaxCPUsPerSocket=UNLIMITED
+   Nodes=c[1-169,173-700]
+   PriorityJobFactor=8 PriorityTier=10 RootOnly=NO ReqResv=NO OverSubscribe=NO
+   OverTimeLimit=NONE PreemptMode=OFF
+   State=UP TotalCPUs=133824 TotalNodes=697 SelectTypeParameters=NONE
+   JobDefaults=(null)
+   DefMemPerCPU=256 MaxMemPerNode=UNLIMITED
+   TRES=cpu=133824,mem=533902000M,node=697,billing=133824000
+   TRESBillingWeights=CPU=1000,Mem=250G
+
+PartitionName=cpubase_bynode_b4
+   AllowGroups=ALL AllowAccounts=ALL AllowQos=ALL
+   AllocNodes=ALL Default=NO QoS=N/A
+   DefaultTime=00:15:00 DisableRootJobs=YES ExclusiveUser=NO ExclusiveTopo=NO GraceTime=0 Hidden=NO
+   MaxNodes=UNLIMITED MaxTime=3-00:00:00 MinNodes=1 LLN=NO MaxCPUsPerNode=UNLIMITED MaxCPUsPerSocket=UNLIMITED
+   Nodes=c[1-169,173-700]
+   PriorityJobFactor=6 PriorityTier=10 RootOnly=NO ReqResv=NO OverSubscribe=NO
+   OverTimeLimit=NONE PreemptMode=OFF
+   State=UP TotalCPUs=133824 TotalNodes=697 SelectTypeParameters=NONE
+   JobDefaults=(null)
+   DefMemPerCPU=256 MaxMemPerNode=UNLIMITED
+   TRES=cpu=133824,mem=533902000M,node=697,billing=133824000
+   TRESBillingWeights=CPU=1000,Mem=250G
+
+PartitionName=cpubase_bynode_b5
+   AllowGroups=ALL AllowAccounts=ALL AllowQos=ALL
+   AllocNodes=ALL Default=NO QoS=N/A
+   DefaultTime=00:15:00 DisableRootJobs=YES ExclusiveUser=NO ExclusiveTopo=NO GraceTime=0 Hidden=NO
+   MaxNodes=UNLIMITED MaxTime=7-00:00:00 MinNodes=1 LLN=NO MaxCPUsPerNode=UNLIMITED MaxCPUsPerSocket=UNLIMITED
+   Nodes=c[1-169,173-700]
+   PriorityJobFactor=4 PriorityTier=5 RootOnly=NO ReqResv=NO OverSubscribe=NO
+   OverTimeLimit=NONE PreemptMode=OFF
+   State=UP TotalCPUs=133824 TotalNodes=697 SelectTypeParameters=NONE
+   JobDefaults=(null)
+   DefMemPerCPU=256 MaxMemPerNode=UNLIMITED
+   TRES=cpu=133824,mem=533902000M,node=697,billing=133824000
+   TRESBillingWeights=CPU=1000,Mem=250G
+
+PartitionName=cpularge_interac
+   AllowGroups=ALL AllowAccounts=ALL AllowQos=ALL
+   AllocNodes=ALL Default=NO QoS=interac
+   DefaultTime=00:15:00 DisableRootJobs=YES ExclusiveUser=NO ExclusiveTopo=NO GraceTime=0 Hidden=NO
+   MaxNodes=UNLIMITED MaxTime=08:00:00 MinNodes=1 LLN=NO MaxCPUsPerNode=UNLIMITED MaxCPUsPerSocket=UNLIMITED
+   Nodes=c[200-700],m[1-10]
+   PriorityJobFactor=12 PriorityTier=5 RootOnly=NO ReqResv=NO OverSubscribe=NO
+   OverTimeLimit=NONE PreemptMode=OFF
+   State=UP TotalCPUs=98112 TotalNodes=511 SelectTypeParameters=NONE
+   JobDefaults=(null)
+   DefMemPerCPU=256 MaxMemPerNode=UNLIMITED
+   TRES=cpu=98112,mem=445206000M,node=511,billing=108692871
+   TRESBillingWeights=CPU=1000,Mem=250G
+
+PartitionName=cpularge_bycore_b1
+   AllowGroups=ALL AllowAccounts=ALL AllowQos=ALL
+   AllocNodes=ALL Default=NO QoS=N/A
+   DefaultTime=00:15:00 DisableRootJobs=YES ExclusiveUser=NO ExclusiveTopo=NO GraceTime=0 Hidden=NO
+   MaxNodes=UNLIMITED MaxTime=03:00:00 MinNodes=1 LLN=NO MaxCPUsPerNode=UNLIMITED MaxCPUsPerSocket=UNLIMITED
+   Nodes=c[500-700],m[1-10]
+   PriorityJobFactor=12 PriorityTier=5 RootOnly=NO ReqResv=NO OverSubscribe=NO
+   OverTimeLimit=NONE PreemptMode=OFF
+   State=UP TotalCPUs=40512 TotalNodes=211 SelectTypeParameters=NONE
+   JobDefaults=(null)
+   DefMemPerCPU=256 MaxMemPerNode=UNLIMITED
+   TRES=cpu=40512,mem=215406000M,node=211,billing=52589355
+   TRESBillingWeights=CPU=1000,Mem=250G
+
+PartitionName=cpularge_bycore_b2
+   AllowGroups=ALL AllowAccounts=ALL AllowQos=ALL
+   AllocNodes=ALL Default=NO QoS=N/A
+   DefaultTime=00:15:00 DisableRootJobs=YES ExclusiveUser=NO ExclusiveTopo=NO GraceTime=0 Hidden=NO
+   MaxNodes=UNLIMITED MaxTime=12:00:00 MinNodes=1 LLN=NO MaxCPUsPerNode=UNLIMITED MaxCPUsPerSocket=UNLIMITED
+   Nodes=c[500-700],m[1-10]
+   PriorityJobFactor=10 PriorityTier=5 RootOnly=NO ReqResv=NO OverSubscribe=NO
+   OverTimeLimit=NONE PreemptMode=OFF
+   State=UP TotalCPUs=40512 TotalNodes=211 SelectTypeParameters=NONE
+   JobDefaults=(null)
+   DefMemPerCPU=256 MaxMemPerNode=UNLIMITED
+   TRES=cpu=40512,mem=215406000M,node=211,billing=52589355
+   TRESBillingWeights=CPU=1000,Mem=250G
+
+PartitionName=cpularge_bycore_b3
+   AllowGroups=ALL AllowAccounts=ALL AllowQos=ALL
+   AllocNodes=ALL Default=NO QoS=N/A
+   DefaultTime=00:15:00 DisableRootJobs=YES ExclusiveUser=NO ExclusiveTopo=NO GraceTime=0 Hidden=NO
+   MaxNodes=UNLIMITED MaxTime=1-00:00:00 MinNodes=1 LLN=NO MaxCPUsPerNode=UNLIMITED MaxCPUsPerSocket=UNLIMITED
+   Nodes=c[500-700],m[1-10]
+   PriorityJobFactor=8 PriorityTier=5 RootOnly=NO ReqResv=NO OverSubscribe=NO
+   OverTimeLimit=NONE PreemptMode=OFF
+   State=UP TotalCPUs=40512 TotalNodes=211 SelectTypeParameters=NONE
+   JobDefaults=(null)
+   DefMemPerCPU=256 MaxMemPerNode=UNLIMITED
+   TRES=cpu=40512,mem=215406000M,node=211,billing=52589355
+   TRESBillingWeights=CPU=1000,Mem=250G
+
+PartitionName=cpularge_bycore_b4
+   AllowGroups=ALL AllowAccounts=ALL AllowQos=ALL
+   AllocNodes=ALL Default=NO QoS=N/A
+   DefaultTime=00:15:00 DisableRootJobs=YES ExclusiveUser=NO ExclusiveTopo=NO GraceTime=0 Hidden=NO
+   MaxNodes=UNLIMITED MaxTime=3-00:00:00 MinNodes=1 LLN=NO MaxCPUsPerNode=UNLIMITED MaxCPUsPerSocket=UNLIMITED
+   Nodes=c[500-700],m[1-10]
+   PriorityJobFactor=6 PriorityTier=5 RootOnly=NO ReqResv=NO OverSubscribe=NO
+   OverTimeLimit=NONE PreemptMode=OFF
+   State=UP TotalCPUs=40512 TotalNodes=211 SelectTypeParameters=NONE
+   JobDefaults=(null)
+   DefMemPerCPU=256 MaxMemPerNode=UNLIMITED
+   TRES=cpu=40512,mem=215406000M,node=211,billing=52589355
+   TRESBillingWeights=CPU=1000,Mem=250G
+
+PartitionName=cpularge_bycore_b5
+   AllowGroups=ALL AllowAccounts=ALL AllowQos=ALL
+   AllocNodes=ALL Default=NO QoS=N/A
+   DefaultTime=00:15:00 DisableRootJobs=YES ExclusiveUser=NO ExclusiveTopo=NO GraceTime=0 Hidden=NO
+   MaxNodes=UNLIMITED MaxTime=7-00:00:00 MinNodes=1 LLN=NO MaxCPUsPerNode=UNLIMITED MaxCPUsPerSocket=UNLIMITED
+   Nodes=c[600-700],m[1-10]
+   PriorityJobFactor=4 PriorityTier=5 RootOnly=NO ReqResv=NO OverSubscribe=NO
+   OverTimeLimit=NONE PreemptMode=OFF
+   State=UP TotalCPUs=21312 TotalNodes=111 SelectTypeParameters=NONE
+   JobDefaults=(null)
+   DefMemPerCPU=256 MaxMemPerNode=UNLIMITED
+   TRES=cpu=21312,mem=138806000M,node=111,billing=33888183
+   TRESBillingWeights=CPU=1000,Mem=250G
+
+PartitionName=cpularge_bynode_b1
+   AllowGroups=ALL AllowAccounts=ALL AllowQos=ALL
+   AllocNodes=ALL Default=NO QoS=N/A
+   DefaultTime=00:15:00 DisableRootJobs=YES ExclusiveUser=NO ExclusiveTopo=NO GraceTime=0 Hidden=NO
+   MaxNodes=UNLIMITED MaxTime=03:00:00 MinNodes=1 LLN=NO MaxCPUsPerNode=UNLIMITED MaxCPUsPerSocket=UNLIMITED
+   Nodes=m[1-10]
+   PriorityJobFactor=12 PriorityTier=5 RootOnly=NO ReqResv=NO OverSubscribe=NO
+   OverTimeLimit=NONE PreemptMode=OFF
+   State=UP TotalCPUs=1920 TotalNodes=10 SelectTypeParameters=NONE
+   JobDefaults=(null)
+   DefMemPerCPU=256 MaxMemPerNode=UNLIMITED
+   TRES=cpu=1920,mem=60000G,node=10,billing=15000000
+   TRESBillingWeights=CPU=1000,Mem=250G
+
+PartitionName=cpularge_bynode_b2
+   AllowGroups=ALL AllowAccounts=ALL AllowQos=ALL
+   AllocNodes=ALL Default=NO QoS=N/A
+   DefaultTime=00:15:00 DisableRootJobs=YES ExclusiveUser=NO ExclusiveTopo=NO GraceTime=0 Hidden=NO
+   MaxNodes=UNLIMITED MaxTime=12:00:00 MinNodes=1 LLN=NO MaxCPUsPerNode=UNLIMITED MaxCPUsPerSocket=UNLIMITED
+   Nodes=m[1-10]
+   PriorityJobFactor=10 PriorityTier=5 RootOnly=NO ReqResv=NO OverSubscribe=NO
+   OverTimeLimit=NONE PreemptMode=OFF
+   State=UP TotalCPUs=1920 TotalNodes=10 SelectTypeParameters=NONE
+   JobDefaults=(null)
+   DefMemPerCPU=256 MaxMemPerNode=UNLIMITED
+   TRES=cpu=1920,mem=60000G,node=10,billing=15000000
+   TRESBillingWeights=CPU=1000,Mem=250G
+
+PartitionName=cpularge_bynode_b3
+   AllowGroups=ALL AllowAccounts=ALL AllowQos=ALL
+   AllocNodes=ALL Default=NO QoS=N/A
+   DefaultTime=00:15:00 DisableRootJobs=YES ExclusiveUser=NO ExclusiveTopo=NO GraceTime=0 Hidden=NO
+   MaxNodes=UNLIMITED MaxTime=1-00:00:00 MinNodes=1 LLN=NO MaxCPUsPerNode=UNLIMITED MaxCPUsPerSocket=UNLIMITED
+   Nodes=m[1-10]
+   PriorityJobFactor=8 PriorityTier=5 RootOnly=NO ReqResv=NO OverSubscribe=NO
+   OverTimeLimit=NONE PreemptMode=OFF
+   State=UP TotalCPUs=1920 TotalNodes=10 SelectTypeParameters=NONE
+   JobDefaults=(null)
+   DefMemPerCPU=256 MaxMemPerNode=UNLIMITED
+   TRES=cpu=1920,mem=60000G,node=10,billing=15000000
+   TRESBillingWeights=CPU=1000,Mem=250G
+
+PartitionName=cpularge_bynode_b4
+   AllowGroups=ALL AllowAccounts=ALL AllowQos=ALL
+   AllocNodes=ALL Default=NO QoS=N/A
+   DefaultTime=00:15:00 DisableRootJobs=YES ExclusiveUser=NO ExclusiveTopo=NO GraceTime=0 Hidden=NO
+   MaxNodes=UNLIMITED MaxTime=3-00:00:00 MinNodes=1 LLN=NO MaxCPUsPerNode=UNLIMITED MaxCPUsPerSocket=UNLIMITED
+   Nodes=m[1-10]
+
+current user queue:
+            JOBID     USER              ACCOUNT           NAME  ST  TIME_LEFT NODES CPUS TRES_PER_N MIN_MEM NODELIST (REASON) 
+[exit=0]
+
+===== 04_modules =====
+timestamp=2026-04-29T21:04:41-04:00
+pwd=/home/rsadve1/scratch/Neuro_Symbolic_GRAND
+command: bash -lc 
+set +e
+if ! type module >/dev/null 2>&1; then
+  for f in /etc/profile.d/modules.sh /etc/profile.d/lmod.sh /cvmfs/soft.computecanada.ca/config/profile/bash.sh /cvmfs/soft.computecanada.ca/config/profile/bash_modules.sh; do
+    [ -r "$f" ] && source "$f" && break
+  done
+fi
+
+type module || true
+module --version 2>&1 || true
+module list 2>&1 || true
+
+echo
+echo "module avail python:"
+module avail python 2>&1 | sed -n "1,180p" || true
+
+echo
+echo "module spider python/3.12:"
+module spider python/3.12 2>&1 | sed -n "1,140p" || true
+
+echo
+echo "module spider python/3.11:"
+module spider python/3.11 2>&1 | sed -n "1,100p" || true
+
+echo
+echo "module avail cuda:"
+module avail cuda 2>&1 | sed -n "1,200p" || true
+
+echo
+echo "module spider cuda/12.6:"
+module spider cuda/12.6 2>&1 | sed -n "1,140p" || true
+
+echo
+echo "module avail scipy-stack:"
+module avail scipy-stack 2>&1 | sed -n "1,140p" || true
+
+echo
+echo "module avail tensorflow:"
+module avail tensorflow 2>&1 | sed -n "1,100p" || true
+
+module is a function
+module () 
+{ 
+    if [ -z "${LMOD_SH_DBG_ON+x}" ]; then
+        case "$-" in 
+            *v*x*)
+                __lmod_sh_dbg='vx'
+            ;;
+            *v*)
+                __lmod_sh_dbg='v'
+            ;;
+            *x*)
+                __lmod_sh_dbg='x'
+            ;;
+        esac;
+    fi;
+    if [ -n "${__lmod_sh_dbg:-}" ]; then
+        set +$__lmod_sh_dbg;
+        echo "Shell debugging temporarily silenced: export LMOD_SH_DBG_ON=1 for Lmod's output" 1>&2;
+    fi;
+    eval "$($LMOD_CMD shell "$@")" && eval "$(${LMOD_SETTARG_CMD:-:} -s sh)";
+    __lmod_my_status=$?;
+    if [ -n "${__lmod_sh_dbg:-}" ]; then
+        echo "Shell debugging restarted" 1>&2;
+        set -$__lmod_sh_dbg;
+    fi;
+    unset __lmod_sh_dbg;
+    return $__lmod_my_status
+}
+
+Modules based on Lua: Version 8.7.47 2024-07-22 10:04 -04:00
+    by Robert McLay mclay@tacc.utexas.edu
+
+
+Currently Loaded Modules:
+  1) CCconfig            4) gcc/12.3    (t)   7) libfabric/1.18.0  10) openmpi/4.1.5   (m)     13) StdEnv/2023 (S)
+  2) gentoo/2023   (S)   5) hwloc/2.9.1       8) pmix/4.2.4        11) flexiblas/3.3.1         14) mii/1.1.2
+  3) gcccore/.12.3 (H)   6) ucx/1.14.1        9) ucc/1.2.0         12) imkl/2023.2.0   (math)
+
+  Where:
+   H:     Hidden Module
+   S:     Module is Sticky, requires --force to unload or purge
+   m:     MPI implementations / Implémentations MPI
+   math:  Mathematical libraries / Bibliothèques mathématiques
+   t:     Tools for development / Outils de développement
+
+ 
+
+
+module avail python:
+
+------------------------------------------ Compiler-dependent avx512 modules ------------------------------------------
+   ipython-kernel/3.10        python-build-bundle/2023b        python/3.10.13 (t,3.10)
+   ipython-kernel/3.11 (D)    python-build-bundle/2024a        python/3.11.5  (t,D:3.11)
+   ipython-kernel/3.12        python-build-bundle/2025a        python/3.12.4  (t,3.12)
+   ipython-kernel/3.13        python-build-bundle/2025b        python/3.13.2  (t,3.13)
+   ipython-kernel/3.14        python-build-bundle/2026a (D)    python/3.14.2  (t)
+
+  Where:
+   Aliases:  Aliases exist: foo/1.2.3 (1.2) means that "module load foo/1.2" will load foo/1.2.3
+   D:        Default Module
+   t:        Tools for development / Outils de développement
+
+If the avail list is too long consider trying:
+
+"module --default avail" or "ml -d av" to just list the default modules.
+"module overview" or "ml ov" to display the number of modules for each name.
+
+Use "module spider" to find all possible modules and extensions.
+Use "module keyword key1 key2 ..." to search for all possible modules matching any of the "keys".
+
+
+
+module spider python/3.12:
+
+--------------------------------------------------------------------------------------------------------------------
+  python: python/3.12.4
+--------------------------------------------------------------------------------------------------------------------
+    Description:
+      Python is a programming language that lets you work more quickly and integrate your systems more effectively.
+
+    Properties:
+      Tools for development / Outils de développement
+
+    You will need to load all module(s) on any one of the lines below before the "python/3.12.4" module is available to load.
+
+      StdEnv/2023
+ 
+    This module provides the following extensions:
+
+       distlib/0.3.8 (E), filelock/3.13.4 (E), flit_core/3.9.0 (E), hatch_vcs/0.4.0 (E), hatchling/1.24.2 (E), packaging/24.0 (E), pathspec/0.12.1 (E), pip/24.0 (E), platformdirs/4.2.0 (E), pluggy/1.5.0 (E), setuptools-scm/8.0.4 (E), setuptools/70.0.0 (E), tomli/2.0.1 (E), trove-classifiers/2024.4.10 (E), typing_extensions/4.12.1 (E), virtualenv/20.26.2 (E), wheel/0.43.0 (E)
+
+    Help:
+      Description
+      ===========
+      Python is a programming language that lets you work more quickly and integrate your systems
+       more effectively.
+      
+      
+      More information
+      ================
+       - Homepage: https://python.org/
+      
+      
+      Included extensions
+      ===================
+      distlib-0.3.8, filelock-3.13.4, flit_core-3.9.0, hatch_vcs-0.4.0,
+      hatchling-1.24.2, packaging-24.0, pathspec-0.12.1, pip-24.0,
+      platformdirs-4.2.0, pluggy-1.5.0, setuptools-70.0.0, setuptools-scm-8.0.4,
+      tomli-2.0.1, trove-classifiers-2024.4.10, typing_extensions-4.12.1,
+      virtualenv-20.26.2, wheel-0.43.0
+      
+
+
+ 
+
+
+module spider python/3.11:
+
+--------------------------------------------------------------------------------------------------------------------
+  python: python/3.11.5
+--------------------------------------------------------------------------------------------------------------------
+    Description:
+      Python is a programming language that lets you work more quickly and integrate your systems more effectively.
+
+    Properties:
+      Tools for development / Outils de développement
+
+    You will need to load all module(s) on any one of the lines below before the "python/3.11.5" module is available to load.
+
+      StdEnv/2023
+ 
+    This module provides the following extensions:
+
+       distlib/0.3.7 (E), editables/0.5 (E), filelock/3.12.2 (E), flit_core/3.9.0 (E), hatch_vcs/0.3.0 (E), hatchling/1.18.0 (E), packaging/23.1 (E), pathspec/0.11.2 (E), pip/23.2.1 (E), platformdirs/3.10.0 (E), pluggy/1.3.0 (E), pyparsing/3.1.1 (E), setuptools/68.1.2 (E), setuptools_scm/7.1.0 (E), six/1.16.0 (E), tomli/2.0.1 (E), trove-classifiers/2023.8.7 (E), typing_extensions/4.7.1 (E), virtualenv/20.24.3 (E), wheel/0.41.2 (E)
+
+    Help:
+      Description
+      ===========
+      Python is a programming language that lets you work more quickly and integrate your systems
+       more effectively.
+      
+      
+      More information
+      ================
+       - Homepage: https://python.org/
+      
+      
+      Included extensions
+      ===================
+      distlib-0.3.7, editables-0.5, filelock-3.12.2, flit_core-3.9.0,
+      hatch_vcs-0.3.0, hatchling-1.18.0, packaging-23.1, pathspec-0.11.2,
+      pip-23.2.1, platformdirs-3.10.0, pluggy-1.3.0, pyparsing-3.1.1,
+      setuptools-68.1.2, setuptools_scm-7.1.0, six-1.16.0, tomli-2.0.1, trove-
+      classifiers-2023.8.7, typing_extensions-4.7.1, virtualenv-20.24.3,
+      wheel-0.41.2
+      
+
+
+ 
+
+
+module avail cuda:
+
+-------------------------------------------- MPI-dependent avx512 modules ---------------------------------------------
+   cuda/12.2 (t)    cuda/12.6 (t,D)    cuda/12.9 (t)    cuda/13.2 (t)
+
+------------------------------------------ Compiler-dependent avx512 modules ------------------------------------------
+   cuda/12.2 (t)    cuda/12.6 (t)    cuda/12.9 (t)    cuda/13.2 (t)
+
+  Where:
+   D:  Default Module
+   t:  Tools for development / Outils de développement
+
+If the avail list is too long consider trying:
+
+"module --default avail" or "ml -d av" to just list the default modules.
+"module overview" or "ml ov" to display the number of modules for each name.
+
+Use "module spider" to find all possible modules and extensions.
+Use "module keyword key1 key2 ..." to search for all possible modules matching any of the "keys".
+
+
+
+module spider cuda/12.6:
+
+--------------------------------------------------------------------------------------------------------------------
+  cuda: cuda/12.6
+--------------------------------------------------------------------------------------------------------------------
+    Description:
+      CUDA (formerly Compute Unified Device Architecture) is a parallel computing platform and programming model
+      created by NVIDIA and implemented by the graphics processing units (GPUs) that they produce. CUDA gives
+      developers access to the virtual instruction set and memory of the parallel computational elements in CUDA
+      GPUs.
+
+    Properties:
+      Tools for development / Outils de développement
+
+    You will need to load all module(s) on any one of the lines below before the "cuda/12.6" module is available to load.
+
+      StdEnv/2023  gcc/12.3
+      StdEnv/2023  gcc/12.3  openmpi/4.1.5
+      StdEnv/2023  gcc/13.3
+      StdEnv/2023  gcc/13.3  openmpi/5.0.3
+      StdEnv/2023  intel/2023.2.1
+      StdEnv/2023  intel/2023.2.1  openmpi/4.1.5
+      StdEnv/2023  nvhpc/25.1
+      StdEnv/2023  nvhpc/25.1  openmpi/5.0.3
+ 
+    Help:
+      
+      Description
+      ===========
+      CUDA (formerly Compute Unified Device Architecture) is a parallel
+       computing platform and programming model created by NVIDIA and implemented by the
+       graphics processing units (GPUs) that they produce. CUDA gives developers access
+       to the virtual instruction set and memory of the parallel computational elements in CUDA GPUs.
+      
+      
+      More information
+      ================
+       - Homepage: https://developer.nvidia.com/cuda-toolkit
+      
+
+
+ 
+
+
+module avail scipy-stack:
+
+------------------------------------------ Compiler-dependent avx512 modules ------------------------------------------
+   scipy-stack/2023b (math)    scipy-stack/2024b (math)    scipy-stack/2026a (math,D)
+   scipy-stack/2024a (math)    scipy-stack/2025a (math)
+
+  Where:
+   D:     Default Module
+   math:  Mathematical libraries / Bibliothèques mathématiques
+
+If the avail list is too long consider trying:
+
+"module --default avail" or "ml -d av" to just list the default modules.
+"module overview" or "ml ov" to display the number of modules for each name.
+
+Use "module spider" to find all possible modules and extensions.
+Use "module keyword key1 key2 ..." to search for all possible modules matching any of the "keys".
+
+
+
+module avail tensorflow:
+No module(s) or extension(s) found!
+If the avail list is too long consider trying:
+
+"module --default avail" or "ml -d av" to just list the default modules.
+"module overview" or "ml ov" to display the number of modules for each name.
+
+Use "module spider" to find all possible modules and extensions.
+Use "module keyword key1 key2 ..." to search for all possible modules matching any of the "keys".
+
+
+[exit=0]
+
+===== 05_cvmfs_wheels =====
+timestamp=2026-04-29T21:04:46-04:00
+pwd=/home/rsadve1/scratch/Neuro_Symbolic_GRAND
+command: bash -lc 
+set +e
+ls -ld /cvmfs /cvmfs/soft.computecanada.ca /cvmfs/soft.computecanada.ca/custom/python/wheelhouse 2>/dev/null || true
+echo
+echo "pip/python-related environment:"
+env | grep -E "^(PIP|PYTHON|VIRTUAL_ENV|CUDA|LD_LIBRARY_PATH)=" | sort || true
+echo
+echo "selected wheels under Alliance wheelhouse, if visible:"
+timeout 60s bash -lc 'find /cvmfs/soft.computecanada.ca/custom/python/wheelhouse -maxdepth 4 -type f \( -iname "tensorflow*cp3*.whl" -o -iname "sionna*whl" -o -iname "numpy*cp3*.whl" -o -iname "scipy*cp3*.whl" -o -iname "pyyaml*cp3*.whl" \) 2>/dev/null | sort | head -240' || true
+
+drwxr-xr-x 6 root           root              0 Apr 29 14:30 /cvmfs
+drwxr-xr-x 7 cvmfs-reserved cvmfs-reserved 4096 Mar 14  2017 /cvmfs/soft.computecanada.ca
+drwxrwsr-x 7 cvmfs-reserved cvmfs-reserved 4096 Feb  5  2024 /cvmfs/soft.computecanada.ca/custom/python/wheelhouse
+
+pip/python-related environment:
+
+selected wheels under Alliance wheelhouse, if visible:
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/generic/PyYAML-4.1+computecanada-cp35-cp35m-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/generic/PyYAML-4.1+computecanada-cp36-cp36m-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/generic/PyYAML-5.1+computecanada-cp35-cp35m-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/generic/PyYAML-5.1+computecanada-cp36-cp36m-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/generic/PyYAML-5.1+computecanada-cp37-cp37m-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/generic/PyYAML-5.1.1+computecanada-cp35-cp35m-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/generic/PyYAML-5.1.1+computecanada-cp36-cp36m-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/generic/PyYAML-5.1.1+computecanada-cp37-cp37m-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/generic/PyYAML-5.1.2+computecanada-cp35-cp35m-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/generic/PyYAML-5.1.2+computecanada-cp36-cp36m-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/generic/PyYAML-5.1.2+computecanada-cp37-cp37m-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/generic/PyYAML-5.3.1+computecanada-cp36-cp36m-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/generic/PyYAML-5.3.1+computecanada-cp37-cp37m-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/generic/PyYAML-5.3.1+computecanada-cp38-cp38-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/generic/PyYAML-5.4.1+computecanada-cp38-cp38-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/generic/PyYAML-5.4.1+computecanada-cp39-cp39-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/generic/numpy-1.17.5+computecanada-cp38-cp38-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/generic/numpy_quaternion-2020.11.2.17.0.49+computecanada-cp36-cp36m-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/generic/numpy_quaternion-2020.11.2.17.0.49+computecanada-cp37-cp37m-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/generic/numpy_quaternion-2020.11.2.17.0.49+computecanada-cp38-cp38-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/generic/numpy_quaternion-2024.0.13+computecanada-cp311-cp311-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/generic/numpy_quaternion-2024.0.13+computecanada-cp312-cp312-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/generic/numpy_quaternion-2024.0.13+computecanada-cp313-cp313-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/generic/numpy_quaternion-2024.0.13+computecanada-cp314-cp314-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/generic/numpy_stl-2.16.3+computecanada-cp310-cp310-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/generic/numpy_stl-2.16.3+computecanada-cp311-cp311-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/generic/numpy_stl-2.16.3+computecanada-cp39-cp39-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/generic/numpy_stl-3.0.1+computecanada-cp310-cp310-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/generic/numpy_stl-3.0.1+computecanada-cp311-cp311-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/generic/numpy_stl-3.0.1+computecanada-cp39-cp39-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/generic/numpy_stl-3.2.0+computecanada-cp311-cp311-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/generic/numpy_stl-3.2.0+computecanada-cp312-cp312-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/generic/numpy_stl-3.2.0+computecanada-cp313-cp313-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/generic/numpy_stl-3.2.0+computecanada-cp314-cp314-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/generic/numpydoc-0.7.0+computecanada-cp35-none-any.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/generic/pyyaml-6.0.3+computecanada-cp311-cp311-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/generic/pyyaml-6.0.3+computecanada-cp312-cp312-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/generic/pyyaml-6.0.3+computecanada-cp313-cp313-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/generic/pyyaml-6.0.3+computecanada-cp314-cp314-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/generic/tensorflow-1.14.0+computecanada-cp37-cp37m-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/generic/tensorflow_addons-0.12.1+computecanada-cp36-cp36m-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/generic/tensorflow_addons-0.12.1+computecanada-cp37-cp37m-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/generic/tensorflow_addons-0.12.1+computecanada-cp38-cp38-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/generic/tensorflow_compression-1.3+computecanada-cp35-cp35m-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/generic/tensorflow_compression-1.3+computecanada-cp36-cp36m-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/generic/tensorflow_compression-1.3+computecanada-cp37-cp37m-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/generic/tensorflow_cpu-1.15.0+computecanada-cp35-cp35m-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/generic/tensorflow_cpu-1.15.0+computecanada-cp36-cp36m-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/generic/tensorflow_cpu-1.15.0+computecanada-cp37-cp37m-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/generic/tensorflow_cpu-2.0.0+computecanada-cp35-cp35m-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/generic/tensorflow_cpu-2.0.0+computecanada-cp36-cp36m-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/generic/tensorflow_cpu-2.0.0+computecanada-cp37-cp37m-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/generic/tensorflow_cpu-2.1.0+computecanada-cp35-cp35m-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/generic/tensorflow_cpu-2.1.0+computecanada-cp36-cp36m-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/generic/tensorflow_cpu-2.1.0+computecanada-cp37-cp37m-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/generic/tensorflow_cpu-2.2.0+computecanada-cp36-cp36m-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/generic/tensorflow_cpu-2.2.0+computecanada-cp37-cp37m-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/generic/tensorflow_cpu-2.2.0+computecanada-cp38-cp38-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/generic/tensorflow_cpu-2.3.0+computecanada-cp36-cp36m-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/generic/tensorflow_cpu-2.3.0+computecanada-cp37-cp37m-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/generic/tensorflow_cpu-2.3.0+computecanada-cp38-cp38-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/generic/tensorflow_cpu-2.4.1+computecanada-cp36-cp36m-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/generic/tensorflow_cpu-2.4.1+computecanada-cp37-cp37m-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/generic/tensorflow_cpu-2.4.1+computecanada-cp38-cp38-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/generic/tensorflow_decision_forests-1.6.0+computecanada-cp310-cp310-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/generic/tensorflow_decision_forests-1.6.0+computecanada-cp311-cp311-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/generic/tensorflow_gpu-2.2.0+computecanada-cp36-cp36m-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/generic/tensorflow_gpu-2.2.0+computecanada-cp37-cp37m-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/generic/tensorflow_gpu-2.2.0+computecanada-cp38-cp38-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/generic/tensorflow_gpu-2.3.0+computecanada-cp36-cp36m-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/generic/tensorflow_gpu-2.3.0+computecanada-cp37-cp37m-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/generic/tensorflow_gpu-2.3.0+computecanada-cp38-cp38-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/generic/tensorflow_io-0.26.0+computecanada-cp310-cp310-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/generic/tensorflow_io-0.26.0+computecanada-cp38-cp38-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/generic/tensorflow_io-0.26.0+computecanada-cp39-cp39-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/generic/tensorflow_io_gcs_filesystem-0.22.0+computecanada-cp37-cp37m-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/generic/tensorflow_io_gcs_filesystem-0.22.0+computecanada-cp38-cp38-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/generic/tensorflow_io_gcs_filesystem-0.22.0+computecanada-cp39-cp39-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/generic/tensorflow_io_gcs_filesystem-0.23.1+computecanada-cp310-cp310-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/generic/tensorflow_io_gcs_filesystem-0.23.1+computecanada-cp38-cp38-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/generic/tensorflow_io_gcs_filesystem-0.23.1+computecanada-cp39-cp39-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/generic/tensorflow_io_gcs_filesystem-0.26.0+computecanada-cp310-cp310-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/generic/tensorflow_io_gcs_filesystem-0.26.0+computecanada-cp38-cp38-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/generic/tensorflow_io_gcs_filesystem-0.26.0+computecanada-cp39-cp39-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/generic/tensorflow_io_gcs_filesystem-0.32.0+computecanada-cp310-cp310-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/generic/tensorflow_io_gcs_filesystem-0.32.0+computecanada-cp311-cp311-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/generic/tensorflow_io_gcs_filesystem-0.32.0+computecanada-cp39-cp39-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/generic/tensorflow_quantum-0.7.3+computecanada-cp311-cp311-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/generic/tensorflow_text-2.16.1+computecanada-cp311-cp311-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/gentoo/avx/PyYAML-6.0+computecanada-cp310-cp310-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/gentoo/avx/PyYAML-6.0+computecanada-cp311-cp311-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/gentoo/avx/PyYAML-6.0+computecanada-cp37-cp37m-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/gentoo/avx/PyYAML-6.0+computecanada-cp38-cp38-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/gentoo/avx/PyYAML-6.0+computecanada-cp39-cp39-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/gentoo/avx/PyYAML-6.0.1+computecanada-cp310-cp310-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/gentoo/avx/PyYAML-6.0.1+computecanada-cp311-cp311-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/gentoo/avx/PyYAML-6.0.1+computecanada-cp39-cp39-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/gentoo/avx2/PyYAML-5.4.1+computecanada-cp310-cp310-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/gentoo/avx2/PyYAML-5.4.1+computecanada-cp311-cp311-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/gentoo/avx2/PyYAML-5.4.1+computecanada-cp38-cp38-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/gentoo/avx2/PyYAML-5.4.1+computecanada-cp39-cp39-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/gentoo/avx2/PyYAML-6.0+computecanada-cp310-cp310-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/gentoo/avx2/PyYAML-6.0+computecanada-cp311-cp311-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/gentoo/avx2/PyYAML-6.0+computecanada-cp38-cp38-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/gentoo/avx2/PyYAML-6.0+computecanada-cp39-cp39-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/gentoo/avx2/PyYAML-6.0.1+computecanada-cp310-cp310-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/gentoo/avx2/PyYAML-6.0.1+computecanada-cp311-cp311-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/gentoo/avx2/PyYAML-6.0.1+computecanada-cp39-cp39-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/gentoo/avx512/PyYAML-6.0.1+computecanada-cp310-cp310-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/gentoo/avx512/PyYAML-6.0.1+computecanada-cp311-cp311-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/gentoo/avx512/PyYAML-6.0.1+computecanada-cp39-cp39-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/gentoo/generic/PyYAML-5.2+computecanada-cp37-cp37m-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/gentoo/generic/PyYAML-5.4.1+computecanada-cp37-cp37m-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/gentoo/generic/numpy-1.13.3+computecanada-cp36-cp36m-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/gentoo/generic/numpy-1.14.5+computecanada-cp37-cp37m-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/gentoo/generic/numpy-1.15.2+computecanada-cp36-cp36m-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/gentoo/generic/numpy-1.15.2+computecanada-cp37-cp37m-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/gentoo/generic/numpy-1.15.4+computecanada-cp37-cp37m-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/gentoo/generic/numpy-1.16.4+computecanada-cp36-cp36m-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/gentoo/generic/numpy-1.16.4+computecanada-cp37-cp37m-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/gentoo/generic/numpy-1.16.4+computecanada-cp38-cp38-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/gentoo/generic/numpy-1.16.6+computecanada-cp36-cp36m-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/gentoo/generic/numpy-1.16.6+computecanada-cp37-cp37m-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/gentoo/generic/numpy-1.16.6+computecanada-cp38-cp38-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/gentoo/generic/numpy-1.17.2+computecanada-cp37-cp37m-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/gentoo/generic/numpy-1.17.2+computecanada-cp38-cp38-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/gentoo/generic/numpy-1.17.2+computecanada-cp39-cp39-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/gentoo/generic/numpy-1.17.3+computecanada-cp36-cp36m-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/gentoo/generic/numpy-1.17.3+computecanada-cp37-cp37m-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/gentoo/generic/numpy-1.17.3+computecanada-cp38-cp38-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/gentoo/generic/numpy-1.17.5+computecanada-cp37-cp37m-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/gentoo/generic/numpy-1.17.5+computecanada-cp38-cp38-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/gentoo/generic/numpy-1.18.4+computecanada-cp36-cp36m-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/gentoo/generic/numpy-1.18.4+computecanada-cp37-cp37m-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/gentoo/generic/numpy-1.18.4+computecanada-cp38-cp38-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/gentoo/generic/numpy-1.18.5+computecanada-cp37-cp37m-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/gentoo/generic/numpy-1.19.1+computecanada-cp36-cp36m-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/gentoo/generic/numpy-1.19.1+computecanada-cp37-cp37m-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/gentoo/generic/numpy-1.19.1+computecanada-cp38-cp38-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/gentoo/generic/numpy-1.19.2+computecanada-cp36-cp36m-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/gentoo/generic/numpy-1.19.2+computecanada-cp37-cp37m-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/gentoo/generic/numpy-1.19.2+computecanada-cp38-cp38-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/gentoo/generic/numpy-1.19.2+computecanada-cp39-cp39-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/gentoo/generic/numpy-1.19.3+computecanada-cp36-cp36m-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/gentoo/generic/numpy-1.19.3+computecanada-cp37-cp37m-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/gentoo/generic/numpy-1.19.3+computecanada-cp38-cp38-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/gentoo/generic/numpy-1.19.3+computecanada-cp39-cp39-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/gentoo/generic/numpy-1.19.4+computecanada-cp37-cp37m-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/gentoo/generic/numpy-1.19.4+computecanada-cp38-cp38-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/gentoo/generic/numpy-1.19.5+computecanada-cp36-cp36m-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/gentoo/generic/numpy-1.19.5+computecanada-cp37-cp37m-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/gentoo/generic/numpy-1.19.5+computecanada-cp38-cp38-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/gentoo/generic/numpy-1.19.5+computecanada-cp39-cp39-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/gentoo/generic/numpy-1.20.0+computecanada-cp37-cp37m-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/gentoo/generic/numpy-1.20.0+computecanada-cp38-cp38-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/gentoo/generic/numpy-1.20.1+computecanada-cp37-cp37m-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/gentoo/generic/numpy-1.20.1+computecanada-cp38-cp38-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/gentoo/generic/numpy-1.20.2+computecanada-cp37-cp37m-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/gentoo/generic/numpy-1.20.2+computecanada-cp38-cp38-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/gentoo/generic/numpy-1.20.3+computecanada-cp37-cp37m-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/gentoo/generic/numpy-1.21.0+computecanada-cp37-cp37m-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/gentoo/generic/numpy-1.21.0+computecanada-cp38-cp38-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/gentoo/generic/numpy-1.21.0+computecanada-cp39-cp39-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/gentoo/generic/numpy-1.21.2+computecanada-cp310-cp310-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/gentoo/generic/numpy-1.21.2+computecanada-cp37-cp37m-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/gentoo/generic/numpy-1.21.2+computecanada-cp38-cp38-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/gentoo/generic/numpy-1.21.2+computecanada-cp39-cp39-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/gentoo/generic/numpy-1.21.4+computecanada-cp310-cp310-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/gentoo/generic/numpy-1.21.4+computecanada-cp37-cp37m-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/gentoo/generic/numpy-1.21.4+computecanada-cp38-cp38-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/gentoo/generic/numpy-1.21.4+computecanada-cp39-cp39-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/gentoo/generic/numpy-1.22.2+computecanada-cp310-cp310-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/gentoo/generic/numpy-1.22.2+computecanada-cp38-cp38-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/gentoo/generic/numpy-1.22.2+computecanada-cp39-cp39-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/gentoo/generic/numpy-1.23.0+computecanada-cp310-cp310-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/gentoo/generic/numpy-1.23.0+computecanada-cp38-cp38-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/gentoo/generic/numpy-1.23.0+computecanada-cp39-cp39-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/gentoo/generic/numpy-1.23.2+computecanada-cp310-cp310-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/gentoo/generic/numpy-1.23.2+computecanada-cp311-cp311-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/gentoo/generic/numpy-1.24.2+computecanada-cp310-cp310-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/gentoo/generic/numpy-1.24.2+computecanada-cp311-cp311-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/gentoo/generic/numpy-1.24.2+computecanada-cp38-cp38-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/gentoo/generic/numpy-1.24.2+computecanada-cp39-cp39-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/gentoo/generic/numpy_quaternion-2021.6.9.13.34.11+computecanada-cp37-cp37m-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/gentoo/generic/scipy-1.1.0+computecanada-cp36-cp36m-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/gentoo/generic/scipy-1.10.1+computecanada-cp310-cp310-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/gentoo/generic/scipy-1.10.1+computecanada-cp311-cp311-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/gentoo/generic/scipy-1.10.1+computecanada-cp38-cp38-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/gentoo/generic/scipy-1.10.1+computecanada-cp39-cp39-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/gentoo/generic/scipy-1.2.0+computecanada-cp36-cp36m-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/gentoo/generic/scipy-1.2.0+computecanada-cp37-cp37m-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/gentoo/generic/scipy-1.2.0+computecanada-cp38-cp38-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/gentoo/generic/scipy-1.3.1+computecanada-cp37-cp37m-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/gentoo/generic/scipy-1.3.1+computecanada-cp38-cp38-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/gentoo/generic/scipy-1.3.1+computecanada-cp39-cp39-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/gentoo/generic/scipy-1.4.1+computecanada-cp36-cp36m-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/gentoo/generic/scipy-1.4.1+computecanada-cp37-cp37m-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/gentoo/generic/scipy-1.4.1+computecanada-cp38-cp38-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/gentoo/generic/scipy-1.5.2+computecanada-cp37-cp37m-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/gentoo/generic/scipy-1.5.2+computecanada-cp38-cp38-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/gentoo/generic/scipy-1.5.4+computecanada-cp36-cp36m-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/gentoo/generic/scipy-1.5.4+computecanada-cp37-cp37m-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/gentoo/generic/scipy-1.5.4+computecanada-cp38-cp38-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/gentoo/generic/scipy-1.6.0+computecanada-cp37-cp37m-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/gentoo/generic/scipy-1.6.0+computecanada-cp38-cp38-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/gentoo/generic/scipy-1.7.0+computecanada-cp37-cp37m-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/gentoo/generic/scipy-1.7.0+computecanada-cp38-cp38-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/gentoo/generic/scipy-1.7.0+computecanada-cp39-cp39-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/gentoo/generic/scipy-1.7.1+computecanada-cp37-cp37m-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/gentoo/generic/scipy-1.7.1+computecanada-cp38-cp38-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/gentoo/generic/scipy-1.7.1+computecanada-cp39-cp39-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/gentoo/generic/scipy-1.7.3+computecanada-cp37-cp37m-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/gentoo/generic/scipy-1.7.3+computecanada-cp38-cp38-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/gentoo/generic/scipy-1.7.3+computecanada-cp39-cp39-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/gentoo/generic/scipy-1.8.0+computecanada-cp310-cp310-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/gentoo/generic/scipy-1.8.0+computecanada-cp38-cp38-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/gentoo/generic/scipy-1.8.0+computecanada-cp39-cp39-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/gentoo/generic/scipy-1.9.3+computecanada-cp310-cp310-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/gentoo/generic/scipy-1.9.3+computecanada-cp38-cp38-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/gentoo/generic/scipy-1.9.3+computecanada-cp39-cp39-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/gentoo/generic/tensorflow-2.10.0+computecanada-cp310-cp310-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/gentoo/generic/tensorflow-2.10.0+computecanada-cp38-cp38-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/gentoo/generic/tensorflow-2.10.0+computecanada-cp39-cp39-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/gentoo/generic/tensorflow-2.11.0+computecanada-cp310-cp310-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/gentoo/generic/tensorflow-2.11.0+computecanada-cp38-cp38-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/gentoo/generic/tensorflow-2.11.0+computecanada-cp39-cp39-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/gentoo/generic/tensorflow-2.12.0+computecanada-cp310-cp310-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/gentoo/generic/tensorflow-2.12.0+computecanada-cp311-cp311-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/gentoo/generic/tensorflow-2.12.0+computecanada-cp38-cp38-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/gentoo/generic/tensorflow-2.12.0+computecanada-cp39-cp39-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/gentoo/generic/tensorflow-2.13.1+computecanada-cp310-cp310-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/gentoo/generic/tensorflow-2.13.1+computecanada-cp311-cp311-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/gentoo/generic/tensorflow-2.14.0+computecanada-cp310-cp310-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/gentoo/generic/tensorflow-2.14.0+computecanada-cp311-cp311-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/gentoo/generic/tensorflow-2.14.0+computecanada-cp39-cp39-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/gentoo/generic/tensorflow-2.4.1+computecanada-cp36-cp36m-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/gentoo/generic/tensorflow-2.4.1+computecanada-cp37-cp37m-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/gentoo/generic/tensorflow-2.4.1+computecanada-cp38-cp38-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/gentoo/generic/tensorflow-2.5.0+computecanada-cp36-cp36m-linux_x86_64.whl
+/cvmfs/soft.computecanada.ca/custom/python/wheelhouse/gentoo/generic/tensorflow-2.5.0+computecanada-cp37-cp37m-linux_x86_64.whl
+[exit=0]
+
+===== stack_current =====
+
+--- module list ---
+
+Currently Loaded Modules:
+  1) CCconfig            4) gcc/12.3    (t)   7) libfabric/1.18.0  10) openmpi/4.1.5   (m)     13) StdEnv/2023 (S)
+  2) gentoo/2023   (S)   5) hwloc/2.9.1       8) pmix/4.2.4        11) flexiblas/3.3.1         14) mii/1.1.2
+  3) gcccore/.12.3 (H)   6) ucx/1.14.1        9) ucc/1.2.0         12) imkl/2023.2.0   (math)
+
+  Where:
+   H:     Hidden Module
+   S:     Module is Sticky, requires --force to unload or purge
+   m:     MPI implementations / Implémentations MPI
+   math:  Mathematical libraries / Bibliothèques mathématiques
+   t:     Tools for development / Outils de développement
+
+ 
+
+
+--- executables ---
+/cvmfs/soft.computecanada.ca/gentoo/2023/x86-64-v3/usr/bin/python
+/cvmfs/soft.computecanada.ca/gentoo/2023/x86-64-v3/usr/bin/python3
+/usr/bin/pip
+
+--- python/pip ---
+Python 3.11.4 (main, Nov  4 2023, 03:43:13) [GCC 12.3.1 20230526]
+/cvmfs/soft.computecanada.ca/gentoo/2023/x86-64-v3/usr/lib/python-exec/python3.11/python: No module named pip
+/cvmfs/soft.computecanada.ca/gentoo/2023/x86-64-v3/usr/lib/python-exec/python3.11/python: No module named pip
+
+--- import probe ---
+executable: /cvmfs/soft.computecanada.ca/gentoo/2023/x86-64-v3/usr/lib/python-exec/python3.11/python
+python: 3.11.4 (main, Nov  4 2023, 03:43:13) [GCC 12.3.1 20230526]
+platform: Linux-5.14.0-570.44.1.el9_6.x86_64-x86_64-Intel-R-_Xeon-R-_Platinum_8480+-with-glibc2.37
+prefix: /cvmfs/soft.computecanada.ca/gentoo/2023/x86-64-v3/usr
+base_prefix: /cvmfs/soft.computecanada.ca/gentoo/2023/x86-64-v3/usr
+sitepackages: ['/cvmfs/soft.computecanada.ca/gentoo/2023/x86-64-v3/usr/lib/python3.11/site-packages']
+PYTHONPATH: /cvmfs/soft.computecanada.ca/custom/python/site-packages
+CUDA_VISIBLE_DEVICES: None
+LD_LIBRARY_PATH: None
+numpy: ERROR ModuleNotFoundError: No module named 'numpy'
+scipy: ERROR ModuleNotFoundError: No module named 'scipy'
+yaml: OK version=6.0.1 file=/cvmfs/soft.computecanada.ca/gentoo/2023/x86-64-v3/usr/lib/python3.11/site-packages/yaml/__init__.py
+tensorflow: ERROR ModuleNotFoundError: No module named 'tensorflow'
+sionna: ERROR ModuleNotFoundError: No module named 'sionna'
+tensorflow_deep_probe_error: ModuleNotFoundError No module named 'tensorflow'
+sionna_ldpc_import: ERROR ModuleNotFoundError No module named 'sionna'
+sionna_cdl_imports: ERROR ModuleNotFoundError No module named 'sionna'
+
+--- requirements no-index dry-run ---
+/cvmfs/soft.computecanada.ca/gentoo/2023/x86-64-v3/usr/lib/python-exec/python3.11/python: No module named pip
+
+--- temporary venv --system-site-packages probe ---
+Python 3.11.4 (main, Nov  4 2023, 03:43:13) [GCC 12.3.1 20230526]
+pip 23.2.1 from /home/rsadve1/scratch/Neuro_Symbolic_GRAND/nibi_env_probe_20260429_210434/tmp_venv_current/lib/python3.11/site-packages/pip (python 3.11)
+executable: /home/rsadve1/scratch/Neuro_Symbolic_GRAND/nibi_env_probe_20260429_210434/tmp_venv_current/bin/python
+python: 3.11.4 (main, Nov  4 2023, 03:43:13) [GCC 12.3.1 20230526]
+platform: Linux-5.14.0-570.44.1.el9_6.x86_64-x86_64-Intel-R-_Xeon-R-_Platinum_8480+-with-glibc2.37
+prefix: /home/rsadve1/scratch/Neuro_Symbolic_GRAND/nibi_env_probe_20260429_210434/tmp_venv_current
+base_prefix: /cvmfs/soft.computecanada.ca/gentoo/2023/x86-64-v3/usr
+sitepackages: ['/home/rsadve1/scratch/Neuro_Symbolic_GRAND/nibi_env_probe_20260429_210434/tmp_venv_current/lib/python3.11/site-packages', '/cvmfs/soft.computecanada.ca/gentoo/2023/x86-64-v3/usr/lib/python3.11/site-packages']
+PYTHONPATH: /cvmfs/soft.computecanada.ca/custom/python/site-packages
+CUDA_VISIBLE_DEVICES: None
+LD_LIBRARY_PATH: None
+numpy: ERROR ModuleNotFoundError: No module named 'numpy'
+scipy: ERROR ModuleNotFoundError: No module named 'scipy'
+yaml: OK version=6.0.1 file=/cvmfs/soft.computecanada.ca/gentoo/2023/x86-64-v3/usr/lib/python3.11/site-packages/yaml/__init__.py
+tensorflow: ERROR ModuleNotFoundError: No module named 'tensorflow'
+sionna: ERROR ModuleNotFoundError: No module named 'sionna'
+tensorflow_deep_probe_error: ModuleNotFoundError No module named 'tensorflow'
+sionna_ldpc_import: ERROR ModuleNotFoundError No module named 'sionna'
+sionna_cdl_imports: ERROR ModuleNotFoundError No module named 'sionna'
+
+--- package checks via PYTHONPATH, no install ---
+python: 3.11.4 (main, Nov  4 2023, 03:43:13) [GCC 12.3.1 20230526]
+numpy: MISSING/ERROR ModuleNotFoundError: No module named 'numpy'
+yaml: 6.0.1
+scipy: MISSING/ERROR ModuleNotFoundError: No module named 'scipy'
+tensorflow: MISSING/ERROR ModuleNotFoundError: No module named 'tensorflow'
+sionna: MISSING/ERROR ModuleNotFoundError: No module named 'sionna'
+{'hybrid_bp_nsg.__version__': '15.4.0', 'distribution_version': 'metadata-error:No package metadata was found for hybrid-bp-nsg-channel-aligned', 'python': '/cvmfs/soft.computecanada.ca/gentoo/2023/x86-64-v3/usr/lib/python-exec/python3.11/python', 'cwd': '/scratch/rsadve1/Neuro_Symbolic_GRAND', 'CUDA_VISIBLE_DEVICES': None}
+Traceback (most recent call last):
+  File "/scratch/rsadve1/Neuro_Symbolic_GRAND/scripts/check_config.py", line 5, in <module>
+    from hybrid_bp_nsg.code import build_code
+  File "/home/rsadve1/scratch/Neuro_Symbolic_GRAND/hybrid_bp_nsg/code.py", line 8, in <module>
+    import numpy as np
+ModuleNotFoundError: No module named 'numpy'
+
+===== stack_fir_assumed =====
++ module load python/3.12
+Lmod has detected the following error: The following module(s) are unknown: "python/3.12"
+
+Please check the spelling or version number. Also try "module spider ..."
+It is also possible your cache file is out-of-date; it may help to try:
+  $ module --ignore_cache load "python/3.12"
+
+Also make sure that all modulefiles written in TCL start with the string #%Module
+
+
+
+module_load_status[python/3.12]=1
++ module load scipy-stack
+Lmod has detected the following error: These module(s) or extension(s) exist but cannot be loaded as requested:
+"scipy-stack"
+   Try: "module spider scipy-stack" to see how to load the module(s).
+
+
+
+module_load_status[scipy-stack]=1
++ module load cuda/12.6
+Lmod has detected the following error: These module(s) or extension(s) exist but cannot be loaded as requested:
+"cuda/12.6"
+   Try: "module spider cuda/12.6" to see how to load the module(s).
+
+
+
+module_load_status[cuda/12.6]=1
+
+--- module list ---
+No modules loaded
+
+--- executables ---
+/usr/bin/python
+/usr/bin/python3
+/usr/bin/pip
+
+--- python/pip ---
+Python 3.9.21 (main, Aug 19 2025, 00:00:00) 
+[GCC 11.5.0 20240719 (Red Hat 11.5.0-5)]
+pip 21.3.1 from /usr/lib/python3.9/site-packages/pip (python 3.9)
+For variant 'global', will try loading '/etc/xdg/pip/pip.conf'
+For variant 'global', will try loading '/etc/pip.conf'
+For variant 'user', will try loading '/home/rsadve1/.pip/pip.conf'
+For variant 'user', will try loading '/home/rsadve1/.config/pip/pip.conf'
+For variant 'site', will try loading '/usr/pip.conf'
+
+--- import probe ---
+executable: /usr/bin/python
+python: 3.9.21 (main, Aug 19 2025, 00:00:00)  [GCC 11.5.0 20240719 (Red Hat 11.5.0-5)]
+platform: Linux-5.14.0-570.44.1.el9_6.x86_64-x86_64-with-glibc2.34
+prefix: /usr
+base_prefix: /usr
+sitepackages: ['/usr/local/lib64/python3.9/site-packages', '/usr/local/lib/python3.9/site-packages', '/usr/lib64/python3.9/site-packages', '/usr/lib/python3.9/site-packages']
+PYTHONPATH: None
+CUDA_VISIBLE_DEVICES: None
+LD_LIBRARY_PATH: None
+numpy: ERROR ModuleNotFoundError: No module named 'numpy'
+scipy: ERROR ModuleNotFoundError: No module named 'scipy'
+yaml: OK version=5.4.1 file=/usr/lib64/python3.9/site-packages/yaml/__init__.py
+tensorflow: ERROR ModuleNotFoundError: No module named 'tensorflow'
+sionna: ERROR ModuleNotFoundError: No module named 'sionna'
+tensorflow_deep_probe_error: ModuleNotFoundError No module named 'tensorflow'
+sionna_ldpc_import: ERROR ModuleNotFoundError No module named 'sionna'
+sionna_cdl_imports: ERROR ModuleNotFoundError No module named 'sionna'
+
+--- requirements no-index dry-run ---
+
+Usage:   
+  /usr/bin/python -m pip install [options] <requirement specifier> [package-index-options] ...
+  /usr/bin/python -m pip install [options] -r <requirements file> [package-index-options] ...
+  /usr/bin/python -m pip install [options] [-e] <vcs project url> ...
+  /usr/bin/python -m pip install [options] [-e] <local project path> ...
+  /usr/bin/python -m pip install [options] <archive url/path> ...
+
+no such option: --dry-run
+
+--- temporary venv --system-site-packages probe ---
+Python 3.9.21 (main, Aug 19 2025, 00:00:00) 
+[GCC 11.5.0 20240719 (Red Hat 11.5.0-5)]
+pip 21.3.1 from /home/rsadve1/scratch/Neuro_Symbolic_GRAND/nibi_env_probe_20260429_210434/tmp_venv_fir_assumed/lib64/python3.9/site-packages/pip (python 3.9)
+executable: /home/rsadve1/scratch/Neuro_Symbolic_GRAND/nibi_env_probe_20260429_210434/tmp_venv_fir_assumed/bin/python
+python: 3.9.21 (main, Aug 19 2025, 00:00:00)  [GCC 11.5.0 20240719 (Red Hat 11.5.0-5)]
+platform: Linux-5.14.0-570.44.1.el9_6.x86_64-x86_64-with-glibc2.34
+prefix: /home/rsadve1/scratch/Neuro_Symbolic_GRAND/nibi_env_probe_20260429_210434/tmp_venv_fir_assumed
+base_prefix: /usr
+sitepackages: ['/usr/local/lib64/python3.9/site-packages', '/usr/local/lib/python3.9/site-packages', '/home/rsadve1/scratch/Neuro_Symbolic_GRAND/nibi_env_probe_20260429_210434/tmp_venv_fir_assumed/lib64/python3.9/site-packages', '/home/rsadve1/scratch/Neuro_Symbolic_GRAND/nibi_env_probe_20260429_210434/tmp_venv_fir_assumed/lib/python3.9/site-packages', '/usr/lib64/python3.9/site-packages', '/usr/lib/python3.9/site-packages']
+PYTHONPATH: None
+CUDA_VISIBLE_DEVICES: None
+LD_LIBRARY_PATH: None
+numpy: ERROR ModuleNotFoundError: No module named 'numpy'
+scipy: ERROR ModuleNotFoundError: No module named 'scipy'
+yaml: OK version=5.4.1 file=/usr/lib64/python3.9/site-packages/yaml/__init__.py
+tensorflow: ERROR ModuleNotFoundError: No module named 'tensorflow'
+sionna: ERROR ModuleNotFoundError: No module named 'sionna'
+tensorflow_deep_probe_error: ModuleNotFoundError No module named 'tensorflow'
+sionna_ldpc_import: ERROR ModuleNotFoundError No module named 'sionna'
+sionna_cdl_imports: ERROR ModuleNotFoundError No module named 'sionna'
+
+--- package checks via PYTHONPATH, no install ---
+python: 3.9.21 (main, Aug 19 2025, 00:00:00) 
+[GCC 11.5.0 20240719 (Red Hat 11.5.0-5)]
+numpy: MISSING/ERROR ModuleNotFoundError: No module named 'numpy'
+yaml: 5.4.1
+scipy: MISSING/ERROR ModuleNotFoundError: No module named 'scipy'
+tensorflow: MISSING/ERROR ModuleNotFoundError: No module named 'tensorflow'
+sionna: MISSING/ERROR ModuleNotFoundError: No module named 'sionna'
+{'hybrid_bp_nsg.__version__': '15.4.0', 'distribution_version': 'metadata-error:hybrid-bp-nsg-channel-aligned', 'python': '/usr/bin/python', 'cwd': '/scratch/rsadve1/Neuro_Symbolic_GRAND', 'CUDA_VISIBLE_DEVICES': None}
+Traceback (most recent call last):
+  File "/scratch/rsadve1/Neuro_Symbolic_GRAND/scripts/check_config.py", line 5, in <module>
+    from hybrid_bp_nsg.code import build_code
+  File "/home/rsadve1/scratch/Neuro_Symbolic_GRAND/hybrid_bp_nsg/code.py", line 8, in <module>
+    import numpy as np
+ModuleNotFoundError: No module named 'numpy'
+
+===== stack_py312_scistack =====
++ module load python/3.12
+Lmod has detected the following error: The following module(s) are unknown: "python/3.12"
+
+Please check the spelling or version number. Also try "module spider ..."
+It is also possible your cache file is out-of-date; it may help to try:
+  $ module --ignore_cache load "python/3.12"
+
+Also make sure that all modulefiles written in TCL start with the string #%Module
+
+
+
+module_load_status[python/3.12]=1
++ module load scipy-stack
+Lmod has detected the following error: These module(s) or extension(s) exist but cannot be loaded as requested:
+"scipy-stack"
+   Try: "module spider scipy-stack" to see how to load the module(s).
+
+
+
+module_load_status[scipy-stack]=1
+
+--- module list ---
+No modules loaded
+
+--- executables ---
+/usr/bin/python
+/usr/bin/python3
+/usr/bin/pip
+
+--- python/pip ---
+Python 3.9.21 (main, Aug 19 2025, 00:00:00) 
+[GCC 11.5.0 20240719 (Red Hat 11.5.0-5)]
+pip 21.3.1 from /usr/lib/python3.9/site-packages/pip (python 3.9)
+For variant 'global', will try loading '/etc/xdg/pip/pip.conf'
+For variant 'global', will try loading '/etc/pip.conf'
+For variant 'user', will try loading '/home/rsadve1/.pip/pip.conf'
+For variant 'user', will try loading '/home/rsadve1/.config/pip/pip.conf'
+For variant 'site', will try loading '/usr/pip.conf'
+
+--- import probe ---
+executable: /usr/bin/python
+python: 3.9.21 (main, Aug 19 2025, 00:00:00)  [GCC 11.5.0 20240719 (Red Hat 11.5.0-5)]
+platform: Linux-5.14.0-570.44.1.el9_6.x86_64-x86_64-with-glibc2.34
+prefix: /usr
+base_prefix: /usr
+sitepackages: ['/usr/local/lib64/python3.9/site-packages', '/usr/local/lib/python3.9/site-packages', '/usr/lib64/python3.9/site-packages', '/usr/lib/python3.9/site-packages']
+PYTHONPATH: None
+CUDA_VISIBLE_DEVICES: None
+LD_LIBRARY_PATH: None
+numpy: ERROR ModuleNotFoundError: No module named 'numpy'
+scipy: ERROR ModuleNotFoundError: No module named 'scipy'
+yaml: OK version=5.4.1 file=/usr/lib64/python3.9/site-packages/yaml/__init__.py
+tensorflow: ERROR ModuleNotFoundError: No module named 'tensorflow'
+sionna: ERROR ModuleNotFoundError: No module named 'sionna'
+tensorflow_deep_probe_error: ModuleNotFoundError No module named 'tensorflow'
+sionna_ldpc_import: ERROR ModuleNotFoundError No module named 'sionna'
+sionna_cdl_imports: ERROR ModuleNotFoundError No module named 'sionna'
+
+--- requirements no-index dry-run ---
+
+Usage:   
+  /usr/bin/python -m pip install [options] <requirement specifier> [package-index-options] ...
+  /usr/bin/python -m pip install [options] -r <requirements file> [package-index-options] ...
+  /usr/bin/python -m pip install [options] [-e] <vcs project url> ...
+  /usr/bin/python -m pip install [options] [-e] <local project path> ...
+  /usr/bin/python -m pip install [options] <archive url/path> ...
+
+no such option: --dry-run
+
+--- temporary venv --system-site-packages probe ---
+Python 3.9.21 (main, Aug 19 2025, 00:00:00) 
+[GCC 11.5.0 20240719 (Red Hat 11.5.0-5)]
+pip 21.3.1 from /home/rsadve1/scratch/Neuro_Symbolic_GRAND/nibi_env_probe_20260429_210434/tmp_venv_py312_scistack/lib64/python3.9/site-packages/pip (python 3.9)
+executable: /home/rsadve1/scratch/Neuro_Symbolic_GRAND/nibi_env_probe_20260429_210434/tmp_venv_py312_scistack/bin/python
+python: 3.9.21 (main, Aug 19 2025, 00:00:00)  [GCC 11.5.0 20240719 (Red Hat 11.5.0-5)]
+platform: Linux-5.14.0-570.44.1.el9_6.x86_64-x86_64-with-glibc2.34
+prefix: /home/rsadve1/scratch/Neuro_Symbolic_GRAND/nibi_env_probe_20260429_210434/tmp_venv_py312_scistack
+base_prefix: /usr
+sitepackages: ['/usr/local/lib64/python3.9/site-packages', '/usr/local/lib/python3.9/site-packages', '/home/rsadve1/scratch/Neuro_Symbolic_GRAND/nibi_env_probe_20260429_210434/tmp_venv_py312_scistack/lib64/python3.9/site-packages', '/home/rsadve1/scratch/Neuro_Symbolic_GRAND/nibi_env_probe_20260429_210434/tmp_venv_py312_scistack/lib/python3.9/site-packages', '/usr/lib64/python3.9/site-packages', '/usr/lib/python3.9/site-packages']
+PYTHONPATH: None
+CUDA_VISIBLE_DEVICES: None
+LD_LIBRARY_PATH: None
+numpy: ERROR ModuleNotFoundError: No module named 'numpy'
+scipy: ERROR ModuleNotFoundError: No module named 'scipy'
+yaml: OK version=5.4.1 file=/usr/lib64/python3.9/site-packages/yaml/__init__.py
+tensorflow: ERROR ModuleNotFoundError: No module named 'tensorflow'
+sionna: ERROR ModuleNotFoundError: No module named 'sionna'
+tensorflow_deep_probe_error: ModuleNotFoundError No module named 'tensorflow'
+sionna_ldpc_import: ERROR ModuleNotFoundError No module named 'sionna'
+sionna_cdl_imports: ERROR ModuleNotFoundError No module named 'sionna'
+
+--- package checks via PYTHONPATH, no install ---
+python: 3.9.21 (main, Aug 19 2025, 00:00:00) 
+[GCC 11.5.0 20240719 (Red Hat 11.5.0-5)]
+numpy: MISSING/ERROR ModuleNotFoundError: No module named 'numpy'
+yaml: 5.4.1
+scipy: MISSING/ERROR ModuleNotFoundError: No module named 'scipy'
+tensorflow: MISSING/ERROR ModuleNotFoundError: No module named 'tensorflow'
+sionna: MISSING/ERROR ModuleNotFoundError: No module named 'sionna'
+{'hybrid_bp_nsg.__version__': '15.4.0', 'distribution_version': 'metadata-error:hybrid-bp-nsg-channel-aligned', 'python': '/usr/bin/python', 'cwd': '/scratch/rsadve1/Neuro_Symbolic_GRAND', 'CUDA_VISIBLE_DEVICES': None}
+Traceback (most recent call last):
+  File "/scratch/rsadve1/Neuro_Symbolic_GRAND/scripts/check_config.py", line 5, in <module>
+    from hybrid_bp_nsg.code import build_code
+  File "/home/rsadve1/scratch/Neuro_Symbolic_GRAND/hybrid_bp_nsg/code.py", line 8, in <module>
+    import numpy as np
+ModuleNotFoundError: No module named 'numpy'
+
+===== stack_py311_scistack_cuda126 =====
++ module load python/3.11
+Lmod has detected the following error: The following module(s) are unknown: "python/3.11"
+
+Please check the spelling or version number. Also try "module spider ..."
+It is also possible your cache file is out-of-date; it may help to try:
+  $ module --ignore_cache load "python/3.11"
+
+Also make sure that all modulefiles written in TCL start with the string #%Module
+
+
+
+module_load_status[python/3.11]=1
++ module load scipy-stack
+Lmod has detected the following error: These module(s) or extension(s) exist but cannot be loaded as requested:
+"scipy-stack"
+   Try: "module spider scipy-stack" to see how to load the module(s).
+
+
+
+module_load_status[scipy-stack]=1
++ module load cuda/12.6
+Lmod has detected the following error: These module(s) or extension(s) exist but cannot be loaded as requested:
+"cuda/12.6"
+   Try: "module spider cuda/12.6" to see how to load the module(s).
+
+
+
+module_load_status[cuda/12.6]=1
+
+--- module list ---
+No modules loaded
+
+--- executables ---
+/usr/bin/python
+/usr/bin/python3
+/usr/bin/pip
+
+--- python/pip ---
+Python 3.9.21 (main, Aug 19 2025, 00:00:00) 
+[GCC 11.5.0 20240719 (Red Hat 11.5.0-5)]
+pip 21.3.1 from /usr/lib/python3.9/site-packages/pip (python 3.9)
+For variant 'global', will try loading '/etc/xdg/pip/pip.conf'
+For variant 'global', will try loading '/etc/pip.conf'
+For variant 'user', will try loading '/home/rsadve1/.pip/pip.conf'
+For variant 'user', will try loading '/home/rsadve1/.config/pip/pip.conf'
+For variant 'site', will try loading '/usr/pip.conf'
+
+--- import probe ---
+executable: /usr/bin/python
+python: 3.9.21 (main, Aug 19 2025, 00:00:00)  [GCC 11.5.0 20240719 (Red Hat 11.5.0-5)]
+platform: Linux-5.14.0-570.44.1.el9_6.x86_64-x86_64-with-glibc2.34
+prefix: /usr
+base_prefix: /usr
+sitepackages: ['/usr/local/lib64/python3.9/site-packages', '/usr/local/lib/python3.9/site-packages', '/usr/lib64/python3.9/site-packages', '/usr/lib/python3.9/site-packages']
+PYTHONPATH: None
+CUDA_VISIBLE_DEVICES: None
+LD_LIBRARY_PATH: None
+numpy: ERROR ModuleNotFoundError: No module named 'numpy'
+scipy: ERROR ModuleNotFoundError: No module named 'scipy'
+yaml: OK version=5.4.1 file=/usr/lib64/python3.9/site-packages/yaml/__init__.py
+tensorflow: ERROR ModuleNotFoundError: No module named 'tensorflow'
+sionna: ERROR ModuleNotFoundError: No module named 'sionna'
+tensorflow_deep_probe_error: ModuleNotFoundError No module named 'tensorflow'
+sionna_ldpc_import: ERROR ModuleNotFoundError No module named 'sionna'
+sionna_cdl_imports: ERROR ModuleNotFoundError No module named 'sionna'
+
+--- requirements no-index dry-run ---
+
+Usage:   
+  /usr/bin/python -m pip install [options] <requirement specifier> [package-index-options] ...
+  /usr/bin/python -m pip install [options] -r <requirements file> [package-index-options] ...
+  /usr/bin/python -m pip install [options] [-e] <vcs project url> ...
+  /usr/bin/python -m pip install [options] [-e] <local project path> ...
+  /usr/bin/python -m pip install [options] <archive url/path> ...
+
+no such option: --dry-run
+
+--- temporary venv --system-site-packages probe ---
+Python 3.9.21 (main, Aug 19 2025, 00:00:00) 
+[GCC 11.5.0 20240719 (Red Hat 11.5.0-5)]
+pip 21.3.1 from /home/rsadve1/scratch/Neuro_Symbolic_GRAND/nibi_env_probe_20260429_210434/tmp_venv_py311_scistack_cuda126/lib64/python3.9/site-packages/pip (python 3.9)
+executable: /home/rsadve1/scratch/Neuro_Symbolic_GRAND/nibi_env_probe_20260429_210434/tmp_venv_py311_scistack_cuda126/bin/python
+python: 3.9.21 (main, Aug 19 2025, 00:00:00)  [GCC 11.5.0 20240719 (Red Hat 11.5.0-5)]
+platform: Linux-5.14.0-570.44.1.el9_6.x86_64-x86_64-with-glibc2.34
+prefix: /home/rsadve1/scratch/Neuro_Symbolic_GRAND/nibi_env_probe_20260429_210434/tmp_venv_py311_scistack_cuda126
+base_prefix: /usr
+sitepackages: ['/usr/local/lib64/python3.9/site-packages', '/usr/local/lib/python3.9/site-packages', '/home/rsadve1/scratch/Neuro_Symbolic_GRAND/nibi_env_probe_20260429_210434/tmp_venv_py311_scistack_cuda126/lib64/python3.9/site-packages', '/home/rsadve1/scratch/Neuro_Symbolic_GRAND/nibi_env_probe_20260429_210434/tmp_venv_py311_scistack_cuda126/lib/python3.9/site-packages', '/usr/lib64/python3.9/site-packages', '/usr/lib/python3.9/site-packages']
+PYTHONPATH: None
+CUDA_VISIBLE_DEVICES: None
+LD_LIBRARY_PATH: None
+numpy: ERROR ModuleNotFoundError: No module named 'numpy'
+scipy: ERROR ModuleNotFoundError: No module named 'scipy'
+yaml: OK version=5.4.1 file=/usr/lib64/python3.9/site-packages/yaml/__init__.py
+tensorflow: ERROR ModuleNotFoundError: No module named 'tensorflow'
+sionna: ERROR ModuleNotFoundError: No module named 'sionna'
+tensorflow_deep_probe_error: ModuleNotFoundError No module named 'tensorflow'
+sionna_ldpc_import: ERROR ModuleNotFoundError No module named 'sionna'
+sionna_cdl_imports: ERROR ModuleNotFoundError No module named 'sionna'
+
+--- package checks via PYTHONPATH, no install ---
+python: 3.9.21 (main, Aug 19 2025, 00:00:00) 
+[GCC 11.5.0 20240719 (Red Hat 11.5.0-5)]
+numpy: MISSING/ERROR ModuleNotFoundError: No module named 'numpy'
+yaml: 5.4.1
+scipy: MISSING/ERROR ModuleNotFoundError: No module named 'scipy'
+tensorflow: MISSING/ERROR ModuleNotFoundError: No module named 'tensorflow'
+sionna: MISSING/ERROR ModuleNotFoundError: No module named 'sionna'
+{'hybrid_bp_nsg.__version__': '15.4.0', 'distribution_version': 'metadata-error:hybrid-bp-nsg-channel-aligned', 'python': '/usr/bin/python', 'cwd': '/scratch/rsadve1/Neuro_Symbolic_GRAND', 'CUDA_VISIBLE_DEVICES': None}
+Traceback (most recent call last):
+  File "/scratch/rsadve1/Neuro_Symbolic_GRAND/scripts/check_config.py", line 5, in <module>
+    from hybrid_bp_nsg.code import build_code
+  File "/home/rsadve1/scratch/Neuro_Symbolic_GRAND/hybrid_bp_nsg/code.py", line 8, in <module>
+    import numpy as np
+ModuleNotFoundError: No module named 'numpy'
+
+===== gpu probe sbatch =====
+wrote /home/rsadve1/scratch/Neuro_Symbolic_GRAND/nibi_env_probe_20260429_210434/nibi_gpu_probe.sbatch
+sbatch: NOTE: Your memory request of 16384.0M was likely submitted as 16.0G. Please note that Slurm interprets memory requests denominated in G as multiples of 1024M, not 1000M.
+Submitted batch job 13014827
+
+Created login/package probe bundle: /home/rsadve1/scratch/Neuro_Symbolic_GRAND/nibi_env_probe_20260429_210434.tar.gz
+After the GPU probe job finishes, also attach any nibi_gpu_probe_20260429_210434_*.tar.gz file.

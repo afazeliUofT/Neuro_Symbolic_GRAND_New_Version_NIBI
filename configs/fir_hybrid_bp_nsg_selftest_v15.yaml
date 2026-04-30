@@ -1,0 +1,128 @@
+project:
+  seed: 123
+  name: hybrid_bp_nsg_v15_4_selftest
+  output_dir: outputs/hybrid_bp_nsg_v15_4_selftest
+code:
+  family: peg_ldpc
+  k: 32
+  n: 64
+  dv: 3
+  dc: 6
+  seed: 123
+channel:
+  modulation: QPSK
+  awgn: {}
+  cdl_c:
+    use_sionna: false
+data:
+  train_samples: 64
+  val_samples: 32
+  shard_size: 32
+  sample_failed_only: false
+  bp_collect_iterations: 10
+  filter_by_target_weight: false
+  require_candidate_positive: false
+  profiles:
+  - AWGN
+  failed_snr_db_grid:
+  - 0
+  - 1
+  - 2
+  failed_snr_probs:
+  - 0.45
+  - 0.35
+  - 0.2
+  num_workers: 1
+model:
+  graph_hidden_dim: 32
+  graph_layers: 2
+  transformer_heads: 2
+  transformer_layers: 1
+  top_k_tokens: 16
+  num_segments: 4
+  max_weight_class: 16
+  rerank_list_size: 8
+bp:
+  hybrid_main_algorithm: nms
+  hybrid_main_iterations: 10
+  strong_iterations: 20
+  micro_iterations: 4
+  nms_alpha: 0.8
+  early_stop: true
+rescue:
+  mode: ai
+  target_basis: bp
+  always_rescue_after_bp_fail: true
+  try_bp_basis_fallback: false
+  require_crc_for_accept: true
+  reachability_label_mode: weight_only
+  pool_size: 16
+  expanded_pool_size: 32
+  top_k_bits: 24
+  top_k_oscillation: 8
+  top_k_unsat: 12
+  max_standard_weight: 6
+  max_expanded_weight: 14
+  standard_budget: 200
+  expanded_budget: 600
+  direct_budget: 400
+  direct_max_combo_weight: 4
+  combo_pool_w_le3: 18
+  combo_pool_w_gt3: 12
+  enable_osd_repair: true
+  osd_support_sizes:
+  - 24
+  - 32
+  - 48
+  - 64
+  osd_jitter_passes: 1
+  enable_greedy_repair: true
+  greedy_repair_steps: 16
+  greedy_repair_candidates: 4
+  enable_micro_bp: true
+  micro_candidate_cap: 4
+  likely_weight_topk: 6
+  rerank_extra_queries: 16
+  rerank_use_net: true
+  pattern_test_engine: packed
+  early_accept_crc_valid: true
+  candidate_bank_inject_oracle_positive: true
+  oracle_candidate_max_weight: 14
+  parallel_test_batch_size: 128
+train:
+  epochs: 1
+  batch_size: 16
+  lr: 0.001
+  dropout: 0.08
+  bit_pos_weight: 4.0
+  reach_pos_weight: 4.0
+  grad_clip: 1.0
+  resume: false
+  require_gpu: false
+  mixed_precision: false
+  preload_dataset: true
+  loss_weights:
+    bit: 1.0
+    segment: 0.2
+    weight: 0.2
+    standard_reachable: 0.2
+    expanded_reachable: 0.2
+    rescueable: 0.2
+    rerank: 0.2
+    rank: 0.1
+eval:
+  require_gpu: false
+  samples_per_point: 100
+  stop_decoders:
+  - hybrid_bp_nsg
+  - bp_nms_20
+  - bp_nms_50
+  profiles:
+  - AWGN
+  snr_db_grid:
+  - 0
+  target_frame_errors: 10
+  max_samples_per_point: 100
+  adaptive_stop_decoder: hybrid_bp_nsg
+  checkpoint_every_samples: 20
+  progress_every_samples: 20

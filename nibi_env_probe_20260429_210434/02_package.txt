@@ -1,0 +1,507 @@
+timestamp=2026-04-29T21:04:37-04:00
+pwd=/home/rsadve1/scratch/Neuro_Symbolic_GRAND
+command: bash -lc 
+set +e
+echo "zip:"
+ls -lh Hybrid_GRAND_v15_4_AIResidual_ChannelChecked_Standalone.zip 2>/dev/null || true
+sha256sum Hybrid_GRAND_v15_4_AIResidual_ChannelChecked_Standalone.zip 2>/dev/null || true
+unzip -l Hybrid_GRAND_v15_4_AIResidual_ChannelChecked_Standalone.zip 2>/dev/null | sed -n "1,240p" || true
+echo
+echo "package files:"
+find . -maxdepth 3 -type f | sed "s#^\./##" | sort | head -400
+echo
+echo "pyproject.toml:"
+sed -n "1,240p" pyproject.toml 2>/dev/null || true
+echo
+echo "requirements.txt:"
+cat requirements.txt 2>/dev/null || true
+echo
+echo "bootstrap_fir_env.sh:"
+sed -n "1,260p" scripts/bootstrap_fir_env.sh 2>/dev/null || true
+echo
+echo "activate_fir_env.sh:"
+sed -n "1,220p" scripts/activate_fir_env.sh 2>/dev/null || true
+echo
+echo "v15.4 slurm scripts:"
+for f in slurm/fir_hybrid_bp_nsg_v15_4_*.sbatch; do
+  echo "--- $f"
+  sed -n "1,180p" "$f"
+done 2>/dev/null || true
+
+zip:
+-rw-r----- 1 rsadve1 rsadve1 72K Apr 29 20:31 Hybrid_GRAND_v15_4_AIResidual_ChannelChecked_Standalone.zip
+3ad163590b712dc7dbdd921e16398c293f18f7f8c8b105d2a466dc6428e00dc6  Hybrid_GRAND_v15_4_AIResidual_ChannelChecked_Standalone.zip
+Archive:  Hybrid_GRAND_v15_4_AIResidual_ChannelChecked_Standalone.zip
+  Length      Date    Time    Name
+---------  ---------- -----   ----
+      275  04-28-2026 10:40   requirements.txt
+      410  04-29-2026 10:41   pyproject.toml
+      784  04-29-2026 10:43   README.md
+     1593  04-29-2026 10:43   COMMAND_FLOW.md
+      901  04-29-2026 10:41   V15_MODIFICATIONS.md
+        0  04-29-2026 10:44   hybrid_bp_nsg/
+       23  04-29-2026 10:41   hybrid_bp_nsg/__init__.py
+     7346  04-29-2026 10:41   hybrid_bp_nsg/config.py
+     9980  04-28-2026 10:40   hybrid_bp_nsg/code.py
+    16082  04-29-2026 10:41   hybrid_bp_nsg/channels.py
+     3721  04-28-2026 10:40   hybrid_bp_nsg/bp.py
+    20797  04-28-2026 10:40   hybrid_bp_nsg/features.py
+     8452  04-28-2026 10:40   hybrid_bp_nsg/model.py
+    14559  04-29-2026 10:41   hybrid_bp_nsg/generate.py
+    28389  04-28-2026 10:40   hybrid_bp_nsg/evaluate.py
+     3352  04-28-2026 10:40   hybrid_bp_nsg/report.py
+     1497  04-28-2026 10:40   hybrid_bp_nsg/cli.py
+     1549  04-28-2026 10:40   hybrid_bp_nsg/selftest.py
+    17606  04-29-2026 10:42   hybrid_bp_nsg/train.py
+        0  04-29-2026 10:42   configs/
+     5296  04-29-2026 10:42   configs/fir_hybrid_bp_nsg_full_v15.yaml
+     2517  04-29-2026 10:42   configs/fir_hybrid_bp_nsg_selftest_v15.yaml
+     4924  04-29-2026 10:42   configs/fir_hybrid_bp_nsg_smoke_v15.yaml
+     4994  04-29-2026 10:42   configs/fir_hybrid_bp_nsg_tail_v15.yaml
+     5261  04-29-2026 10:42   configs/fir_hybrid_bp_nsg_fasttrain_v15.yaml
+        0  04-29-2026 10:43   slurm/
+     1750  04-29-2026 10:41   slurm/fir_hybrid_bp_nsg_v15_evaluate_report_resume.sbatch
+     1127  04-29-2026 10:41   slurm/fir_hybrid_bp_nsg_v15_generate.sbatch
+      641  04-28-2026 10:42   slurm/fir_hybrid_bp_nsg_v15_selftest.sbatch
+     1859  04-29-2026 10:41   slurm/fir_hybrid_bp_nsg_v15_smoke.sbatch
+     1568  04-28-2026 10:42   slurm/fir_hybrid_bp_nsg_v15_tail_evaluate_report_resume.sbatch
+     1270  04-29-2026 10:41   slurm/fir_hybrid_bp_nsg_v15_train.sbatch
+      858  04-29-2026 10:43   slurm/fir_hybrid_bp_nsg_v15_4_channel_probe.sbatch
+     1115  04-29-2026 10:43   slurm/fir_hybrid_bp_nsg_v15_4_fast_generate_train.sbatch
+     1750  04-29-2026 10:43   slurm/fir_hybrid_bp_nsg_v15_4_evaluate_report_resume.sbatch
+     1127  04-29-2026 10:43   slurm/fir_hybrid_bp_nsg_v15_4_generate.sbatch
+      641  04-29-2026 10:43   slurm/fir_hybrid_bp_nsg_v15_4_selftest.sbatch
+     1859  04-29-2026 10:43   slurm/fir_hybrid_bp_nsg_v15_4_smoke.sbatch
+     1568  04-29-2026 10:43   slurm/fir_hybrid_bp_nsg_v15_4_tail_evaluate_report_resume.sbatch
+     1270  04-29-2026 10:43   slurm/fir_hybrid_bp_nsg_v15_4_train.sbatch
+        0  04-29-2026 10:44   scripts/
+     1597  04-28-2026 10:40   scripts/bootstrap_fir_env.sh
+      385  04-28-2026 10:40   scripts/check_runtime_deps.py
+      429  04-28-2026 10:40   scripts/check_tf_gpu.py
+     2110  04-29-2026 10:43   scripts/check_config.py
+      550  04-28-2026 10:40   scripts/check_channel_models.py
+      574  04-28-2026 10:40   scripts/check_package_version.py
+     2610  04-28-2026 10:40   scripts/check_model_forward.py
+     3095  04-28-2026 10:40   scripts/probe_v15_dataset.py
+      964  04-28-2026 10:40   scripts/activate_fir_env.sh
+     3070  04-29-2026 10:42   scripts/probe_channel_snr.py
+     1675  04-29-2026 10:43   V15_4_MODIFICATIONS.md
+---------                     -------
+   195770                     52 files
+
+package files:
+COMMAND_FLOW.md
+Hybrid_GRAND_v15_4_AIResidual_ChannelChecked_Standalone.zip
+README.md
+V15_4_MODIFICATIONS.md
+V15_MODIFICATIONS.md
+configs/fir_hybrid_bp_nsg_fasttrain_v15.yaml
+configs/fir_hybrid_bp_nsg_full_v15.yaml
+configs/fir_hybrid_bp_nsg_selftest_v15.yaml
+configs/fir_hybrid_bp_nsg_smoke_v15.yaml
+configs/fir_hybrid_bp_nsg_tail_v15.yaml
+hybrid_bp_nsg/__init__.py
+hybrid_bp_nsg/bp.py
+hybrid_bp_nsg/channels.py
+hybrid_bp_nsg/cli.py
+hybrid_bp_nsg/code.py
+hybrid_bp_nsg/config.py
+hybrid_bp_nsg/evaluate.py
+hybrid_bp_nsg/features.py
+hybrid_bp_nsg/generate.py
+hybrid_bp_nsg/model.py
+hybrid_bp_nsg/report.py
+hybrid_bp_nsg/selftest.py
+hybrid_bp_nsg/train.py
+nibi_env_probe_20260429_210434/00_console.log
+nibi_env_probe_20260429_210434/01_system.txt
+nibi_env_probe_20260429_210434/02_package.txt
+nibi_env_probe_20260429_210434/import_probe.py
+nibi_probe_bundle.sh
+pyproject.toml
+requirements.txt
+scripts/activate_fir_env.sh
+scripts/bootstrap_fir_env.sh
+scripts/check_channel_models.py
+scripts/check_config.py
+scripts/check_model_forward.py
+scripts/check_package_version.py
+scripts/check_runtime_deps.py
+scripts/check_tf_gpu.py
+scripts/probe_channel_snr.py
+scripts/probe_v15_dataset.py
+slurm/fir_hybrid_bp_nsg_v15_4_channel_probe.sbatch
+slurm/fir_hybrid_bp_nsg_v15_4_evaluate_report_resume.sbatch
+slurm/fir_hybrid_bp_nsg_v15_4_fast_generate_train.sbatch
+slurm/fir_hybrid_bp_nsg_v15_4_generate.sbatch
+slurm/fir_hybrid_bp_nsg_v15_4_selftest.sbatch
+slurm/fir_hybrid_bp_nsg_v15_4_smoke.sbatch
+slurm/fir_hybrid_bp_nsg_v15_4_tail_evaluate_report_resume.sbatch
+slurm/fir_hybrid_bp_nsg_v15_4_train.sbatch
+slurm/fir_hybrid_bp_nsg_v15_evaluate_report_resume.sbatch
+slurm/fir_hybrid_bp_nsg_v15_generate.sbatch
+slurm/fir_hybrid_bp_nsg_v15_selftest.sbatch
+slurm/fir_hybrid_bp_nsg_v15_smoke.sbatch
+slurm/fir_hybrid_bp_nsg_v15_tail_evaluate_report_resume.sbatch
+slurm/fir_hybrid_bp_nsg_v15_train.sbatch
+
+pyproject.toml:
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hybrid-bp-nsg-channel-aligned"
+version = "15.4.0"
+description = "Standalone v15 opening-region residual AI/Tanner-GRAND decoder for 5G-style LDPC"
+requires-python = ">=3.10"
+authors = [{name="Hybrid GRAND v15"}]
+dependencies = []
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["hybrid_bp_nsg*"]
+
+requirements.txt:
+# Runtime dependencies for FIR/Compute Canada.
+# Installed into .venv by scripts/bootstrap_fir_env.sh if imports are missing.
+# sionna-no-rt imports as `sionna` and avoids RT dependencies.
+numpy>=2.1,<2.2
+scipy>=1.14
+pyyaml>=6.0
+tensorflow>=2.19,<2.20
+sionna-no-rt>=1.2,<1.3
+
+bootstrap_fir_env.sh:
+#!/usr/bin/env bash
+# Bootstrap the FIR Python environment. Execute normally:
+#   bash scripts/bootstrap_fir_env.sh "$PWD"
+# For interactive use afterwards, source:
+#   source scripts/activate_fir_env.sh
+set -euo pipefail
+cd "${1:-$PWD}"
+if ! type module >/dev/null 2>&1; then
+  for f in /etc/profile.d/modules.sh /etc/profile.d/lmod.sh /cvmfs/soft.computecanada.ca/config/profile/bash.sh /cvmfs/soft.computecanada.ca/config/profile/bash_modules.sh; do
+    [ -r "$f" ] && source "$f"
+  done
+fi
+module load python/3.12 2>/dev/null || true
+module load scipy-stack 2>/dev/null || true
+module load cuda/12.6 2>/dev/null || true
+if [ ! -d .venv ]; then
+  echo "[BOOTSTRAP] creating .venv with system site packages"
+  python -m venv --system-site-packages .venv
+fi
+source .venv/bin/activate
+export PYTHONPATH="$PWD:${PYTHONPATH:-}"
+python -m pip --version
+need_runtime_install="$(python - <<'PY'
+import importlib
+mods = ['numpy', 'scipy', 'yaml', 'tensorflow', 'sionna']
+missing = []
+for m in mods:
+    try:
+        importlib.import_module(m)
+    except Exception as e:
+        missing.append(f'{m}:{type(e).__name__}')
+print('YES' if missing else 'NO')
+if missing:
+    print('missing=' + ','.join(missing))
+PY
+)"
+echo "[BOOTSTRAP] runtime dependency check:"
+echo "$need_runtime_install"
+if echo "$need_runtime_install" | grep -q '^YES'; then
+  echo "[BOOTSTRAP] installing missing runtime dependencies from requirements.txt"
+  python -m pip install --no-index -r requirements.txt || python -m pip install -r requirements.txt
+fi
+python -m pip install -e . --no-deps
+python scripts/check_runtime_deps.py
+
+activate_fir_env.sh:
+#!/usr/bin/env bash
+# Source from repo root:
+#   source scripts/activate_fir_env.sh
+# Loads FIR/Compute Canada modules and activates .venv.
+if [[ "${BASH_SOURCE[0]}" == "$0" ]]; then
+  echo "ERROR: activate_fir_env.sh must be sourced, not executed." >&2
+  echo "Use: source scripts/activate_fir_env.sh" >&2
+  exit 2
+fi
+set +u
+REPO_ROOT="${HYBRID_GRAND_REPO:-$PWD}"
+cd "$REPO_ROOT"
+if ! type module >/dev/null 2>&1; then
+  for f in /etc/profile.d/modules.sh /etc/profile.d/lmod.sh /cvmfs/soft.computecanada.ca/config/profile/bash.sh /cvmfs/soft.computecanada.ca/config/profile/bash_modules.sh; do
+    [ -r "$f" ] && source "$f"
+  done
+fi
+module load python/3.12 2>/dev/null || true
+module load scipy-stack 2>/dev/null || true
+module load cuda/12.6 2>/dev/null || true
+if [ ! -d .venv ]; then
+  echo "ERROR: .venv not found. Run: bash scripts/bootstrap_fir_env.sh \"$PWD\"" >&2
+  return 2
+fi
+source .venv/bin/activate
+export PYTHONPATH="$PWD:${PYTHONPATH:-}"
+set -u
+
+v15.4 slurm scripts:
+--- slurm/fir_hybrid_bp_nsg_v15_4_channel_probe.sbatch
+#!/usr/bin/env bash
+#SBATCH --job-name=hyb-grand-v15-4-channel-probe
+#SBATCH --time=02:00:00
+#SBATCH --partition=gpubase_bygpu_b3
+#SBATCH --cpus-per-task=16
+#SBATCH --mem=64G
+#SBATCH --gpus-per-node=h100:1
+#SBATCH --output=slurm-%x-%j.out
+
+set -euo pipefail
+cd "${SLURM_SUBMIT_DIR:-$PWD}"
+
+bash scripts/bootstrap_fir_env.sh "$PWD"
+source scripts/activate_fir_env.sh
+python -m pip install -e . --no-deps
+
+python scripts/check_package_version.py
+python scripts/check_tf_gpu.py --require-gpu
+python scripts/check_config.py configs/fir_hybrid_bp_nsg_full_v15.yaml
+python scripts/check_channel_models.py --config configs/fir_hybrid_bp_nsg_full_v15.yaml --profiles AWGN CDL_C
+
+python scripts/probe_channel_snr.py \
+  --config configs/fir_hybrid_bp_nsg_full_v15.yaml \
+  --profiles AWGN CDL_C \
+  --snrs 1 2 3 4 5 6 8 10 12 14 16 \
+  --frames 300 \
+  --bp-iters 20
+--- slurm/fir_hybrid_bp_nsg_v15_4_evaluate_report_resume.sbatch
+#!/usr/bin/env bash
+#SBATCH --job-name=hyb-grand-v15-eval
+#SBATCH --time=24:00:00
+#SBATCH --partition=gpubase_bygpu_b3
+#SBATCH --cpus-per-task=32
+#SBATCH --mem=128G
+#SBATCH --gpus-per-node=h100:1
+#SBATCH --output=slurm-%x-%j.out
+#SBATCH --signal=B:USR1@300
+set -euo pipefail
+cd "${SLURM_SUBMIT_DIR:-$PWD}"
+CONFIG="configs/fir_hybrid_bp_nsg_full_v15.yaml"
+OUTDIR="outputs/hybrid_bp_nsg_v15_4_pusch_cdl_channelchecked_full"
+
+bash scripts/bootstrap_fir_env.sh "$PWD"
+source scripts/activate_fir_env.sh
+python scripts/check_package_version.py
+export PYTHONPATH="$PWD:${PYTHONPATH:-}"
+export TF_CPP_MIN_LOG_LEVEL="${TF_CPP_MIN_LOG_LEVEL:-1}"
+export TF_FORCE_GPU_ALLOW_GROWTH=true
+export TF_GPU_ALLOCATOR=cuda_malloc_async
+export OMP_NUM_THREADS=${SLURM_CPUS_PER_TASK:-32}
+export OPENBLAS_NUM_THREADS=${SLURM_CPUS_PER_TASK:-32}
+export MKL_NUM_THREADS=${SLURM_CPUS_PER_TASK:-32}
+export NUMEXPR_NUM_THREADS=${SLURM_CPUS_PER_TASK:-32}
+export TF_NUM_INTRAOP_THREADS=${SLURM_CPUS_PER_TASK:-32}
+export TF_NUM_INTEROP_THREADS=8
+
+on_signal() {
+  echo "[SIGNAL] wall-time/preemption signal received; rebuilding report from completed points if possible."
+  python -m hybrid_bp_nsg.cli report --config "$CONFIG" || true
+  exit 0
+}
+trap on_signal USR1 TERM
+
+python scripts/check_tf_gpu.py --require-gpu
+python scripts/check_config.py "$CONFIG"
+python scripts/check_channel_models.py --config "$CONFIG" --profiles AWGN CDL_C
+
+# v15 evaluate is intrinsically resumable: completed profile/SNR summary.csv files are skipped.
+python -m hybrid_bp_nsg.cli evaluate --config "$CONFIG"
+python -m hybrid_bp_nsg.cli report --config "$CONFIG"
+
+echo "[DONE] v15 resumable evaluation/report complete. Re-submit this same slurm if wall-time interrupted before all points completed."
+--- slurm/fir_hybrid_bp_nsg_v15_4_fast_generate_train.sbatch
+#!/usr/bin/env bash
+#SBATCH --job-name=hyb-grand-v15-4-fast-train
+#SBATCH --time=08:00:00
+#SBATCH --partition=gpubase_bygpu_b3
+#SBATCH --cpus-per-task=16
+#SBATCH --mem=96G
+#SBATCH --gpus-per-node=h100:1
+#SBATCH --output=slurm-%x-%j.out
+
+set -euo pipefail
+cd "${SLURM_SUBMIT_DIR:-$PWD}"
+
+CONFIG="configs/fir_hybrid_bp_nsg_fasttrain_v15.yaml"
+OUT="outputs/hybrid_bp_nsg_v15_4_fasttrain"
+
+bash scripts/bootstrap_fir_env.sh "$PWD"
+source scripts/activate_fir_env.sh
+python -m pip install -e . --no-deps
+
+python scripts/check_package_version.py
+python scripts/check_tf_gpu.py --require-gpu
+python scripts/check_config.py "$CONFIG"
+python scripts/check_model_forward.py --config "$CONFIG" --batch 2
+
+rm -rf "$OUT"
+# Generation is CPU-only to avoid TensorFlow/Sionna CUDA context leaks in workers.
+CUDA_VISIBLE_DEVICES=-1 NVIDIA_VISIBLE_DEVICES=none python -m hybrid_bp_nsg.cli generate --config "$CONFIG"
+python scripts/probe_v15_dataset.py --output "$OUT"
+python -m hybrid_bp_nsg.cli train --config "$CONFIG"
+
+echo "[DONE] fast v15.4 generate+train finished. Inspect $OUT/training/training_history.csv before full run."
+--- slurm/fir_hybrid_bp_nsg_v15_4_generate.sbatch
+#!/usr/bin/env bash
+#SBATCH --job-name=hyb-grand-v15-gen
+#SBATCH --time=18:00:00
+#SBATCH --partition=cpubase_bycore_b3
+#SBATCH --cpus-per-task=32
+#SBATCH --mem=128G
+#SBATCH --output=slurm-%x-%j.out
+set -euo pipefail
+cd "${SLURM_SUBMIT_DIR:-$PWD}"
+bash scripts/bootstrap_fir_env.sh "$PWD"
+source scripts/activate_fir_env.sh
+python scripts/check_package_version.py
+export PYTHONPATH="$PWD:${PYTHONPATH:-}"
+export CUDA_VISIBLE_DEVICES="-1"
+export NVIDIA_VISIBLE_DEVICES="none"
+export OMP_NUM_THREADS=1
+export OPENBLAS_NUM_THREADS=1
+export MKL_NUM_THREADS=1
+export NUMEXPR_NUM_THREADS=1
+export TF_NUM_INTRAOP_THREADS=1
+export TF_NUM_INTEROP_THREADS=1
+python scripts/check_runtime_deps.py || true
+python scripts/check_config.py configs/fir_hybrid_bp_nsg_full_v15.yaml
+python scripts/check_channel_models.py --config configs/fir_hybrid_bp_nsg_full_v15.yaml --profiles AWGN CDL_C
+rm -rf outputs/hybrid_bp_nsg_v15_4_pusch_cdl_channelchecked_full
+python -m hybrid_bp_nsg.cli generate --config configs/fir_hybrid_bp_nsg_full_v15.yaml
+python scripts/probe_v15_dataset.py --output outputs/hybrid_bp_nsg_v15_4_pusch_cdl_channelchecked_full
+--- slurm/fir_hybrid_bp_nsg_v15_4_selftest.sbatch
+#!/usr/bin/env bash
+#SBATCH --job-name=hyb-grand-v15-selftest
+#SBATCH --time=0:30:00
+#SBATCH --partition=cpubase_bycore_b3
+#SBATCH --cpus-per-task=4
+#SBATCH --mem=16G
+#SBATCH --output=slurm-%x-%j.out
+set -euo pipefail
+cd "${SLURM_SUBMIT_DIR:-$PWD}"
+bash scripts/bootstrap_fir_env.sh "$PWD"
+source scripts/activate_fir_env.sh
+python scripts/check_package_version.py
+export PYTHONPATH="$PWD:${PYTHONPATH:-}"
+export CUDA_VISIBLE_DEVICES="-1"
+export NVIDIA_VISIBLE_DEVICES="none"
+python scripts/check_config.py configs/fir_hybrid_bp_nsg_selftest_v15.yaml
+python -m hybrid_bp_nsg.cli selftest --config configs/fir_hybrid_bp_nsg_selftest_v15.yaml
+--- slurm/fir_hybrid_bp_nsg_v15_4_smoke.sbatch
+#!/usr/bin/env bash
+#SBATCH --job-name=hyb-grand-v15-smoke
+#SBATCH --time=8:00:00
+#SBATCH --partition=gpubase_bygpu_b3
+#SBATCH --cpus-per-task=8
+#SBATCH --mem=64G
+#SBATCH --gpus-per-node=h100:1
+#SBATCH --output=slurm-%x-%j.out
+set -euo pipefail
+cd "${SLURM_SUBMIT_DIR:-$PWD}"
+bash scripts/bootstrap_fir_env.sh "$PWD"
+source scripts/activate_fir_env.sh
+python scripts/check_package_version.py
+export PYTHONPATH="$PWD:${PYTHONPATH:-}"
+export TF_CPP_MIN_LOG_LEVEL="${TF_CPP_MIN_LOG_LEVEL:-1}"
+export TF_FORCE_GPU_ALLOW_GROWTH=true
+export TF_GPU_ALLOCATOR=cuda_malloc_async
+export OMP_NUM_THREADS=${SLURM_CPUS_PER_TASK:-8}
+export OPENBLAS_NUM_THREADS=${SLURM_CPUS_PER_TASK:-8}
+export MKL_NUM_THREADS=${SLURM_CPUS_PER_TASK:-8}
+export NUMEXPR_NUM_THREADS=${SLURM_CPUS_PER_TASK:-8}
+export TF_NUM_INTRAOP_THREADS=${SLURM_CPUS_PER_TASK:-8}
+export TF_NUM_INTEROP_THREADS=4
+python scripts/check_tf_gpu.py --require-gpu
+python scripts/check_config.py configs/fir_hybrid_bp_nsg_smoke_v15.yaml
+python scripts/check_channel_models.py --config configs/fir_hybrid_bp_nsg_smoke_v15.yaml --profiles AWGN CDL_C
+python scripts/check_model_forward.py --config configs/fir_hybrid_bp_nsg_smoke_v15.yaml --batch 2
+rm -rf outputs/hybrid_bp_nsg_v15_4_pusch_cdl_smoke
+CUDA_VISIBLE_DEVICES="-1" NVIDIA_VISIBLE_DEVICES="none" OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1 TF_NUM_INTRAOP_THREADS=1 TF_NUM_INTEROP_THREADS=1 python -m hybrid_bp_nsg.cli generate --config configs/fir_hybrid_bp_nsg_smoke_v15.yaml
+python scripts/probe_v15_dataset.py --output outputs/hybrid_bp_nsg_v15_4_pusch_cdl_smoke
+python -m hybrid_bp_nsg.cli train --config configs/fir_hybrid_bp_nsg_smoke_v15.yaml
+python -m hybrid_bp_nsg.cli evaluate --config configs/fir_hybrid_bp_nsg_smoke_v15.yaml
+python -m hybrid_bp_nsg.cli report --config configs/fir_hybrid_bp_nsg_smoke_v15.yaml
+--- slurm/fir_hybrid_bp_nsg_v15_4_tail_evaluate_report_resume.sbatch
+#!/usr/bin/env bash
+#SBATCH --job-name=hyb-grand-v15-tail
+#SBATCH --time=24:00:00
+#SBATCH --partition=gpubase_bygpu_b3
+#SBATCH --cpus-per-task=32
+#SBATCH --mem=128G
+#SBATCH --gpus-per-node=h100:1
+#SBATCH --output=slurm-%x-%j.out
+#SBATCH --signal=B:USR1@300
+set -euo pipefail
+cd "${SLURM_SUBMIT_DIR:-$PWD}"
+CONFIG="configs/fir_hybrid_bp_nsg_tail_v15.yaml"
+
+bash scripts/bootstrap_fir_env.sh "$PWD"
+source scripts/activate_fir_env.sh
+python scripts/check_package_version.py
+export PYTHONPATH="$PWD:${PYTHONPATH:-}"
+export TF_CPP_MIN_LOG_LEVEL="${TF_CPP_MIN_LOG_LEVEL:-1}"
+export TF_FORCE_GPU_ALLOW_GROWTH=true
+export TF_GPU_ALLOCATOR=cuda_malloc_async
+export OMP_NUM_THREADS=${SLURM_CPUS_PER_TASK:-32}
+export OPENBLAS_NUM_THREADS=${SLURM_CPUS_PER_TASK:-32}
+export MKL_NUM_THREADS=${SLURM_CPUS_PER_TASK:-32}
+export NUMEXPR_NUM_THREADS=${SLURM_CPUS_PER_TASK:-32}
+export TF_NUM_INTRAOP_THREADS=${SLURM_CPUS_PER_TASK:-32}
+export TF_NUM_INTEROP_THREADS=8
+
+on_signal() {
+  echo "[SIGNAL] wall-time/preemption signal received; rebuilding tail report from completed points if possible."
+  python -m hybrid_bp_nsg.cli report --config "$CONFIG" || true
+  exit 0
+}
+trap on_signal USR1 TERM
+
+python scripts/check_tf_gpu.py --require-gpu
+python scripts/check_config.py "$CONFIG"
+python scripts/check_channel_models.py --config "$CONFIG" --profiles AWGN CDL_C
+python -m hybrid_bp_nsg.cli evaluate --config "$CONFIG"
+python -m hybrid_bp_nsg.cli report --config "$CONFIG"
+
+echo "[DONE] v15 resumable tail evaluation/report complete. Re-submit this same slurm if wall-time interrupted."
+--- slurm/fir_hybrid_bp_nsg_v15_4_train.sbatch
+#!/usr/bin/env bash
+#SBATCH --job-name=hyb-grand-v15-train
+#SBATCH --time=12:00:00
+#SBATCH --partition=gpubase_bygpu_b3
+#SBATCH --cpus-per-task=32
+#SBATCH --mem=128G
+#SBATCH --gpus-per-node=h100:1
+#SBATCH --output=slurm-%x-%j.out
+set -euo pipefail
+cd "${SLURM_SUBMIT_DIR:-$PWD}"
+bash scripts/bootstrap_fir_env.sh "$PWD"
+source scripts/activate_fir_env.sh
+python scripts/check_package_version.py
+export PYTHONPATH="$PWD:${PYTHONPATH:-}"
+export TF_CPP_MIN_LOG_LEVEL="${TF_CPP_MIN_LOG_LEVEL:-1}"
+export TF_FORCE_GPU_ALLOW_GROWTH=true
+export TF_GPU_ALLOCATOR=cuda_malloc_async
+export OMP_NUM_THREADS=${SLURM_CPUS_PER_TASK:-32}
+export OPENBLAS_NUM_THREADS=${SLURM_CPUS_PER_TASK:-32}
+export MKL_NUM_THREADS=${SLURM_CPUS_PER_TASK:-32}
+export NUMEXPR_NUM_THREADS=${SLURM_CPUS_PER_TASK:-32}
+export TF_NUM_INTRAOP_THREADS=${SLURM_CPUS_PER_TASK:-32}
+export TF_NUM_INTEROP_THREADS=8
+python scripts/check_tf_gpu.py --require-gpu
+python scripts/check_config.py configs/fir_hybrid_bp_nsg_full_v15.yaml
+python scripts/check_model_forward.py --config configs/fir_hybrid_bp_nsg_full_v15.yaml --batch 2
+python scripts/probe_v15_dataset.py --output outputs/hybrid_bp_nsg_v15_4_pusch_cdl_channelchecked_full
+python -m hybrid_bp_nsg.cli train --config configs/fir_hybrid_bp_nsg_full_v15.yaml
+[exit=0]

@@ -1,0 +1,114 @@
++ module load python/3.11
+Lmod has detected the following error: The following module(s) are unknown: "python/3.11"
+
+Please check the spelling or version number. Also try "module spider ..."
+It is also possible your cache file is out-of-date; it may help to try:
+  $ module --ignore_cache load "python/3.11"
+
+Also make sure that all modulefiles written in TCL start with the string #%Module
+
+
+
+module_load_status[python/3.11]=1
++ module load scipy-stack
+Lmod has detected the following error: These module(s) or extension(s) exist but cannot be loaded as requested:
+"scipy-stack"
+   Try: "module spider scipy-stack" to see how to load the module(s).
+
+
+
+module_load_status[scipy-stack]=1
++ module load cuda/12.6
+Lmod has detected the following error: These module(s) or extension(s) exist but cannot be loaded as requested:
+"cuda/12.6"
+   Try: "module spider cuda/12.6" to see how to load the module(s).
+
+
+
+module_load_status[cuda/12.6]=1
+
+--- module list ---
+No modules loaded
+
+--- executables ---
+/usr/bin/python
+/usr/bin/python3
+/usr/bin/pip
+
+--- python/pip ---
+Python 3.9.21 (main, Aug 19 2025, 00:00:00) 
+[GCC 11.5.0 20240719 (Red Hat 11.5.0-5)]
+pip 21.3.1 from /usr/lib/python3.9/site-packages/pip (python 3.9)
+For variant 'global', will try loading '/etc/xdg/pip/pip.conf'
+For variant 'global', will try loading '/etc/pip.conf'
+For variant 'user', will try loading '/home/rsadve1/.pip/pip.conf'
+For variant 'user', will try loading '/home/rsadve1/.config/pip/pip.conf'
+For variant 'site', will try loading '/usr/pip.conf'
+
+--- import probe ---
+executable: /usr/bin/python
+python: 3.9.21 (main, Aug 19 2025, 00:00:00)  [GCC 11.5.0 20240719 (Red Hat 11.5.0-5)]
+platform: Linux-5.14.0-570.44.1.el9_6.x86_64-x86_64-with-glibc2.34
+prefix: /usr
+base_prefix: /usr
+sitepackages: ['/usr/local/lib64/python3.9/site-packages', '/usr/local/lib/python3.9/site-packages', '/usr/lib64/python3.9/site-packages', '/usr/lib/python3.9/site-packages']
+PYTHONPATH: None
+CUDA_VISIBLE_DEVICES: None
+LD_LIBRARY_PATH: None
+numpy: ERROR ModuleNotFoundError: No module named 'numpy'
+scipy: ERROR ModuleNotFoundError: No module named 'scipy'
+yaml: OK version=5.4.1 file=/usr/lib64/python3.9/site-packages/yaml/__init__.py
+tensorflow: ERROR ModuleNotFoundError: No module named 'tensorflow'
+sionna: ERROR ModuleNotFoundError: No module named 'sionna'
+tensorflow_deep_probe_error: ModuleNotFoundError No module named 'tensorflow'
+sionna_ldpc_import: ERROR ModuleNotFoundError No module named 'sionna'
+sionna_cdl_imports: ERROR ModuleNotFoundError No module named 'sionna'
+
+--- requirements no-index dry-run ---
+
+Usage:   
+  /usr/bin/python -m pip install [options] <requirement specifier> [package-index-options] ...
+  /usr/bin/python -m pip install [options] -r <requirements file> [package-index-options] ...
+  /usr/bin/python -m pip install [options] [-e] <vcs project url> ...
+  /usr/bin/python -m pip install [options] [-e] <local project path> ...
+  /usr/bin/python -m pip install [options] <archive url/path> ...
+
+no such option: --dry-run
+
+--- temporary venv --system-site-packages probe ---
+Python 3.9.21 (main, Aug 19 2025, 00:00:00) 
+[GCC 11.5.0 20240719 (Red Hat 11.5.0-5)]
+pip 21.3.1 from /home/rsadve1/scratch/Neuro_Symbolic_GRAND/nibi_env_probe_20260429_210434/tmp_venv_py311_scistack_cuda126/lib64/python3.9/site-packages/pip (python 3.9)
+executable: /home/rsadve1/scratch/Neuro_Symbolic_GRAND/nibi_env_probe_20260429_210434/tmp_venv_py311_scistack_cuda126/bin/python
+python: 3.9.21 (main, Aug 19 2025, 00:00:00)  [GCC 11.5.0 20240719 (Red Hat 11.5.0-5)]
+platform: Linux-5.14.0-570.44.1.el9_6.x86_64-x86_64-with-glibc2.34
+prefix: /home/rsadve1/scratch/Neuro_Symbolic_GRAND/nibi_env_probe_20260429_210434/tmp_venv_py311_scistack_cuda126
+base_prefix: /usr
+sitepackages: ['/usr/local/lib64/python3.9/site-packages', '/usr/local/lib/python3.9/site-packages', '/home/rsadve1/scratch/Neuro_Symbolic_GRAND/nibi_env_probe_20260429_210434/tmp_venv_py311_scistack_cuda126/lib64/python3.9/site-packages', '/home/rsadve1/scratch/Neuro_Symbolic_GRAND/nibi_env_probe_20260429_210434/tmp_venv_py311_scistack_cuda126/lib/python3.9/site-packages', '/usr/lib64/python3.9/site-packages', '/usr/lib/python3.9/site-packages']
+PYTHONPATH: None
+CUDA_VISIBLE_DEVICES: None
+LD_LIBRARY_PATH: None
+numpy: ERROR ModuleNotFoundError: No module named 'numpy'
+scipy: ERROR ModuleNotFoundError: No module named 'scipy'
+yaml: OK version=5.4.1 file=/usr/lib64/python3.9/site-packages/yaml/__init__.py
+tensorflow: ERROR ModuleNotFoundError: No module named 'tensorflow'
+sionna: ERROR ModuleNotFoundError: No module named 'sionna'
+tensorflow_deep_probe_error: ModuleNotFoundError No module named 'tensorflow'
+sionna_ldpc_import: ERROR ModuleNotFoundError No module named 'sionna'
+sionna_cdl_imports: ERROR ModuleNotFoundError No module named 'sionna'
+
+--- package checks via PYTHONPATH, no install ---
+python: 3.9.21 (main, Aug 19 2025, 00:00:00) 
+[GCC 11.5.0 20240719 (Red Hat 11.5.0-5)]
+numpy: MISSING/ERROR ModuleNotFoundError: No module named 'numpy'
+yaml: 5.4.1
+scipy: MISSING/ERROR ModuleNotFoundError: No module named 'scipy'
+tensorflow: MISSING/ERROR ModuleNotFoundError: No module named 'tensorflow'
+sionna: MISSING/ERROR ModuleNotFoundError: No module named 'sionna'
+{'hybrid_bp_nsg.__version__': '15.4.0', 'distribution_version': 'metadata-error:hybrid-bp-nsg-channel-aligned', 'python': '/usr/bin/python', 'cwd': '/scratch/rsadve1/Neuro_Symbolic_GRAND', 'CUDA_VISIBLE_DEVICES': None}
+Traceback (most recent call last):
+  File "/scratch/rsadve1/Neuro_Symbolic_GRAND/scripts/check_config.py", line 5, in <module>
+    from hybrid_bp_nsg.code import build_code
+  File "/home/rsadve1/scratch/Neuro_Symbolic_GRAND/hybrid_bp_nsg/code.py", line 8, in <module>
+    import numpy as np
+ModuleNotFoundError: No module named 'numpy'

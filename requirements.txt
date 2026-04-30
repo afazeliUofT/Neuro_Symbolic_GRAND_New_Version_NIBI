@@ -1,0 +1,8 @@
+# Runtime dependencies for FIR/Compute Canada.
+# Installed into .venv by scripts/bootstrap_fir_env.sh if imports are missing.
+# sionna-no-rt imports as `sionna` and avoids RT dependencies.
+numpy>=2.1,<2.2
+scipy>=1.14
+pyyaml>=6.0
+tensorflow>=2.19,<2.20
+sionna-no-rt>=1.2,<1.3
