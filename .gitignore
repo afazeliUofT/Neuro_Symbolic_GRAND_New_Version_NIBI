@@ -1,4 +1,15 @@
-.zip
-.venv
+*.zip
+.venv/
 *tar.gz
 *.egg-info 
+*.bak
+.venv/
+.pip-cache/
+__pycache__/
+*.pyc
+*.pyo
+checkpoints/
+*.zip
+*.tar.gz
+.pip-cache/
+.venv/
