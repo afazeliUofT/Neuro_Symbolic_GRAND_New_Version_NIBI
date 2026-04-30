@@ -1,0 +1,87 @@
+Lmod has detected the following error: The following module(s) are unknown:
+"python/3.12"
+
+Please check the spelling or version number. Also try "module spider ..."
+It is also possible your cache file is out-of-date; it may help to try:
+  $ module --ignore_cache load "python/3.12"
+
+Also make sure that all modulefiles written in TCL start with the string
+#%Module
+
+
+
+Lmod has detected the following error: These module(s) or extension(s) exist
+but cannot be loaded as requested: "scipy-stack"
+   Try: "module spider scipy-stack" to see how to load the module(s).
+
+
+
+Lmod has detected the following error: These module(s) or extension(s) exist
+but cannot be loaded as requested: "cuda/12.6"
+   Try: "module spider cuda/12.6" to see how to load the module(s).
+
+
+
+No modules loaded
+job=13014827
+host=g24.nibi.sharcnet
+date=2026-04-29T23:56:20-04:00
+
+--- GPU visibility ---
+GPU 0: NVIDIA H100 80GB HBM3 (UUID: GPU-0ea99d27-fcf1-8412-5f55-dc63f216e853)
+Wed Apr 29 23:56:20 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 580.82.07              Driver Version: 580.82.07      CUDA Version: 13.0     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA H100 80GB HBM3          On  |   00000000:DB:00.0 Off |                    0 |
+| N/A   32C    P0             70W /  700W |       0MiB /  81559MiB |      0%      Default |
+|                                         |                        |             Disabled |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+
+--- Python / pip ---
+Python 3.9.21 (main, Aug 19 2025, 00:00:00) 
+[GCC 11.5.0 20240719 (Red Hat 11.5.0-5)]
+pip 21.3.1 from /usr/lib/python3.9/site-packages/pip (python 3.9)
+
+--- import probe on GPU node ---
+executable: /usr/bin/python
+python: 3.9.21 (main, Aug 19 2025, 00:00:00)  [GCC 11.5.0 20240719 (Red Hat 11.5.0-5)]
+platform: Linux-5.14.0-570.44.1.el9_6.x86_64-x86_64-with-glibc2.34
+prefix: /usr
+base_prefix: /usr
+sitepackages: ['/usr/local/lib64/python3.9/site-packages', '/usr/local/lib/python3.9/site-packages', '/usr/lib64/python3.9/site-packages', '/usr/lib/python3.9/site-packages']
+PYTHONPATH: None
+CUDA_VISIBLE_DEVICES: 0
+LD_LIBRARY_PATH: None
+numpy: ERROR ModuleNotFoundError: No module named 'numpy'
+scipy: ERROR ModuleNotFoundError: No module named 'scipy'
+yaml: OK version=5.4.1 file=/usr/lib64/python3.9/site-packages/yaml/__init__.py
+tensorflow: ERROR ModuleNotFoundError: No module named 'tensorflow'
+sionna: ERROR ModuleNotFoundError: No module named 'sionna'
+tensorflow_deep_probe_error: ModuleNotFoundError No module named 'tensorflow'
+sionna_ldpc_import: ERROR ModuleNotFoundError No module named 'sionna'
+sionna_cdl_imports: ERROR ModuleNotFoundError No module named 'sionna'
+
+--- package GPU checks ---
+Traceback (most recent call last):
+  File "/home/rsadve1/scratch/Neuro_Symbolic_GRAND/scripts/check_tf_gpu.py", line 6, in <module>
+    import tensorflow as tf
+ModuleNotFoundError: No module named 'tensorflow'
+Traceback (most recent call last):
+  File "/home/rsadve1/scratch/Neuro_Symbolic_GRAND/scripts/check_channel_models.py", line 5, in <module>
+    from hybrid_bp_nsg.code import build_code
+  File "/home/rsadve1/scratch/Neuro_Symbolic_GRAND/hybrid_bp_nsg/code.py", line 8, in <module>
+    import numpy as np
+ModuleNotFoundError: No module named 'numpy'

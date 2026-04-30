@@ -1,44 +1,79 @@
 #!/usr/bin/env bash
-# Bootstrap the FIR Python environment. Execute normally:
-#   bash scripts/bootstrap_fir_env.sh "$PWD"
-# For interactive use afterwards, source:
-#   source scripts/activate_fir_env.sh
 set -euo pipefail
+
 cd "${1:-$PWD}"
-if ! type module >/dev/null 2>&1; then
-  for f in /etc/profile.d/modules.sh /etc/profile.d/lmod.sh /cvmfs/soft.computecanada.ca/config/profile/bash.sh /cvmfs/soft.computecanada.ca/config/profile/bash_modules.sh; do
-    [ -r "$f" ] && source "$f"
-  done
-fi
-module load python/3.12 2>/dev/null || true
-module load scipy-stack 2>/dev/null || true
-module load cuda/12.6 2>/dev/null || true
+
+source scripts/load_nibi_modules.sh
+
+export PIP_CACHE_DIR="$PWD/.pip-cache"
+mkdir -p "$PIP_CACHE_DIR"
+
 if [ ! -d .venv ]; then
-  echo "[BOOTSTRAP] creating .venv with system site packages"
-  python -m venv --system-site-packages .venv
+  echo "[BOOTSTRAP:NIBI] creating clean .venv"
+  python -m venv .venv
 fi
+
 source .venv/bin/activate
-export PYTHONPATH="$PWD:${PYTHONPATH:-}"
-python -m pip --version
-need_runtime_install="$(python - <<'PY'
-import importlib
-mods = ['numpy', 'scipy', 'yaml', 'tensorflow', 'sionna']
-missing = []
-for m in mods:
+
+# Keep local package first, but do not inherit CVMFS Python paths into the venv.
+export PYTHONPATH="$PWD"
+
+python -m pip install --upgrade pip setuptools wheel
+
+if [ ! -f .venv/.nibi_grand_runtime_ok ]; then
+  echo "[BOOTSTRAP:NIBI] installing runtime dependencies"
+  python -m pip install -r .nibi_requirements_gpu.txt
+  python -m pip install -e . --no-deps
+
+  echo "[BOOTSTRAP:NIBI] applying TensorFlow CUDA library symlink helper"
+  python - <<'PY'
+import glob
+import os
+import pathlib
+import sys
+
+import tensorflow as tf
+
+tf_dir = pathlib.Path(tf.__file__).resolve().parent
+site_dir = tf_dir.parent
+created = 0
+
+for so in glob.glob(str(site_dir / "nvidia" / "*" / "lib" / "*.so*")):
+    src = pathlib.Path(so)
+    dst = tf_dir / src.name
     try:
-        importlib.import_module(m)
+        if dst.exists() or dst.is_symlink():
+            dst.unlink()
+        dst.symlink_to(src)
+        created += 1
     except Exception as e:
-        missing.append(f'{m}:{type(e).__name__}')
-print('YES' if missing else 'NO')
-if missing:
-    print('missing=' + ','.join(missing))
+        print(f"WARN: could not symlink {src} -> {dst}: {e}")
+
+ptxas_candidates = glob.glob(
+    str(site_dir / "nvidia" / "cuda_nvcc" / "*" / "bin" / "ptxas")
+)
+if ptxas_candidates:
+    dst = pathlib.Path(sys.prefix) / "bin" / "ptxas"
+    try:
+        if dst.exists() or dst.is_symlink():
+            dst.unlink()
+        dst.symlink_to(pathlib.Path(ptxas_candidates[0]))
+        print(f"ptxas_link: {dst} -> {ptxas_candidates[0]}")
+    except Exception as e:
+        print(f"WARN: could not create ptxas symlink: {e}")
+else:
+    print("WARN: no ptxas candidate found under venv NVIDIA packages")
+
+print("tensorflow:", tf.__version__)
+print("tensorflow_dir:", tf_dir)
+print("nvidia_lib_symlinks_created:", created)
 PY
-)"
-echo "[BOOTSTRAP] runtime dependency check:"
-echo "$need_runtime_install"
-if echo "$need_runtime_install" | grep -q '^YES'; then
-  echo "[BOOTSTRAP] installing missing runtime dependencies from requirements.txt"
-  python -m pip install --no-index -r requirements.txt || python -m pip install -r requirements.txt
+
+  python -m pip check
+  touch .venv/.nibi_grand_runtime_ok
+else
+  echo "[BOOTSTRAP:NIBI] runtime marker exists; skipping dependency reinstall"
+  python -m pip install -e . --no-deps >/dev/null
 fi
-python -m pip install -e . --no-deps
+
 python scripts/check_runtime_deps.py

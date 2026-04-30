@@ -1,0 +1,6 @@
+Metadata-Version: 2.4
+Name: hybrid-bp-nsg-channel-aligned
+Version: 15.4.0
+Summary: Standalone v15 opening-region residual AI/Tanner-GRAND decoder for 5G-style LDPC
+Author: Hybrid GRAND v15
+Requires-Python: >=3.10
